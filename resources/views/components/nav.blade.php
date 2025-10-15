@@ -9,6 +9,8 @@
         <a href="{{ route('contact') }}" class="hover:underline {{ request()->routeIs('contact') ? 'font-bold' : '' }}">
             Contact
         </a>
-
+        <a href="{{ route('films.index') }}" class="hover:underline {{ request()->routeIs('index') ? 'font-bold' : '' }}">
+            Films
+        </a>
     </div>
 </nav>
