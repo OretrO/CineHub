@@ -12,13 +12,14 @@ class FilmController extends Controller
      *
      * @return \Illuminate\View\View
      */
-    public function index()
+    public function index(Request $request)
     {
-        // Récupère tous les films de la base de données.
-        // On les ordonne par date de sortie la plus récente en premier pour un meilleur affichage.
-        $films = Film::orderBy('date_sortie', 'desc')->get();
-
-        // Retourne la vue 'films.index' et lui passe la variable 'films'.
+        $search = $request->input('search');
+        $query = Film::orderBy('date_sortie', 'desc');
+        if ($search) {
+            $query->where('titre', 'like', "%{$search}%");
+        }
+        $films = $query->get();
         return view('films.index', [
             'films' => $films,
         ]);

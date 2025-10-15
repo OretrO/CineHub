@@ -19,6 +19,12 @@
         Catalogue de Films
     </h1>
 
+    <!-- Formulaire de recherche -->
+    <form method="GET" action="{{ route('films.index') }}" class="mb-8 flex justify-center gap-4">
+        <input type="text" name="search" value="{{ request('search') }}" placeholder="Rechercher par titre..." class="px-4 py-2 border rounded-lg w-64">
+        <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg">Rechercher</button>
+    </form>
+
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 
         @forelse ($films as $film)
