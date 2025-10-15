@@ -1,9 +1,9 @@
 <nav class="bg-blue-800 text-white">
     <div class="container mx-auto flex gap-6 p-4">
-        <a href="{{ route('accueil') }}" class="hover:underline {{ request()->routeIs('accueil') ? 'font-bold' : '' }}">
+        <a href="{{ route('home') }}" class="hover:underline {{ request()->routeIs('home') ? 'font-bold' : '' }}">
             Accueil
         </a>
-        <a href="{{ route('presentation') }}" class="hover:underline {{ request()->routeIs('presentation') ? 'font-bold' : '' }}">
+        <a href="{{ route('about') }}" class="hover:underline {{ request()->routeIs('about') ? 'font-bold' : '' }}">
             Présentation
         </a>
         <a href="{{ route('contact') }}" class="hover:underline {{ request()->routeIs('contact') ? 'font-bold' : '' }}">
