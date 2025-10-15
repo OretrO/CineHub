@@ -11,10 +11,10 @@
 <body class="bg-gray-100 min-h-screen flex flex-col">
 
 
-<x-header />
+@include('components.header')
 
 
-<x-nav />
+@include('components.nav')
 
 
 <main class="container mx-auto my-8 p-4 bg-white rounded shadow flex-grow">
@@ -22,7 +22,7 @@
 </main>
 
 
-<x-footer />
+@include('components.footer')
 
 </body>
 </html>
