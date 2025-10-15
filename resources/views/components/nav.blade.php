@@ -9,5 +9,6 @@
         <a href="{{ route('contact') }}" class="hover:underline {{ request()->routeIs('contact') ? 'font-bold' : '' }}">
             Contact
         </a>
+
     </div>
 </nav>

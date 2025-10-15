@@ -116,7 +116,7 @@
         </div>
 
         <div class="feature-card">
-            <div class="icon">🆕</div>
+            <br>
             <h3>Toujours à jour</h3>
             <p>Restez informé des dernières sorties cinéma et des actualités du 7ème art. Ne ratez plus aucune première.</p>
         </div>
