@@ -1,0 +1,48 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Film;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cookie;
+
+class FilmController extends Controller
+{
+
+    public function index(Request $request)
+    {
+
+        $search = $request->input('search');
+
+
+        if (!$search) {
+            $search = $request->cookie('film_search');
+        }
+
+
+        $query = Film::orderBy('date_sortie', 'desc');
+
+
+        if ($search) {
+            $query->where('titre', 'like', "%{$search}%")
+                ->orWhere('realisateur', 'like', "%{$search}%")
+                ->orWhere('genre', 'like', "%{$search}%");
+        }
+
+
+        $films = $query->get();
+
+
+        $response = response()->view('films.index', [
+            'films' => $films,
+            'search' => $search,
+        ]);
+
+
+        if ($search) {
+            $response->cookie('film_search', $search, 60 * 24 * 30); // 30 jours
+        }
+
+        return $response;
+    }
+}
