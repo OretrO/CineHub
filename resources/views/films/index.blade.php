@@ -21,9 +21,36 @@
 
     <!-- Formulaire de recherche -->
     <form method="GET" action="{{ route('films.index') }}" class="mb-8 flex justify-center gap-4">
-        <input type="text" name="search" value="{{ request('search') }}" placeholder="Rechercher par titre..." class="px-4 py-2 border rounded-lg w-64">
-        <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg">Rechercher</button>
+        <input
+            type="text"
+            name="search"
+            value="{{ $search ?? '' }}"
+            placeholder="Rechercher par titre, réalisateur, genre..."
+            class="px-4 py-2 border rounded-lg w-80"
+        >
+        <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+            Rechercher
+        </button>
+
+        @if($search)
+            <a
+                href="{{ route('films.index') }}"
+                class="px-4 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition"
+            >
+                Réinitialiser
+            </a>
+        @endif
     </form>
+
+    <!-- Message si recherche active -->
+    @if($search)
+        <div class="mb-6 text-center">
+            <p class="text-gray-600">
+                Résultats pour : <strong class="text-blue-600">"{{ $search }}"</strong>
+                <span class="text-gray-400">({{ $films->count() }} film(s) trouvé(s))</span>
+            </p>
+        </div>
+    @endif
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 
@@ -33,7 +60,11 @@
 
         @empty
             <p class="col-span-full text-center text-gray-500 text-lg">
-                Aucun film n'a été trouvé dans la base de données.
+                @if($search)
+                    Aucun film ne correspond à votre recherche "{{ $search }}".
+                @else
+                    Aucun film n'a été trouvé dans la base de données.
+                @endif
             </p>
         @endforelse
     </div>
