@@ -18,10 +18,12 @@ Route::get('/contact', function () {
     return view('contact');
 })->name('contact');
 
-// Route::get('/films/create', [FilmController::class, 'create'])->name('films.create');
-
+// Route::get('/films/create', [FilmController::class, 'search'])->name('films.search');
 // Route::post('/films', [FilmController::class, 'store'])->name('films.store');
-//Route::get('/films/{film}', [FilmController::class, 'show'])->name('films.show');
+// Route::get('/films/{film}', [FilmController::class, 'show'])->name('films.show');
 // Route::get('/films/{film}/edit', [FilmController::class, 'edit'])->name('films.edit');
-// Route::match(['PUT'/'PATCH'],'/films/{film}', [FilmController::class, 'update'])->name('films.update');
+// Route::match(['PUT','PATCH'],'/films/{film}', [FilmController::class, 'update'])->name('films.update');
 // Route::delete('/films/{film}', [FilmController::class, 'destroy'])->name('films.destroy');
+
+
+
