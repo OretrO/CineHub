@@ -2,12 +2,17 @@
 
 <div class="group cursor-pointer">
     <div class="relative aspect-[2/3] rounded-lg overflow-hidden bg-gray-800 mb-3">
-        <!-- Placeholder pour l'image -->
-        <div class="absolute inset-0 bg-gradient-to-br from-gray-700 to-gray-900 flex items-center justify-center">
-            <svg class="w-16 h-16 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"/>
-            </svg>
-        </div>
+        <!-- Image du film -->
+        @if(isset($film->image) && $film->image)
+            <img src="{{ asset('images/posters/' . $film->image) }}" 
+                 alt="{{ $film->titre }}" 
+                 class="absolute inset-0 w-full h-full object-cover"
+                 onerror="this.onerror=null; this.src='{{ asset('images/placeholder-poster.svg') }}'">
+        @else
+            <img src="{{ asset('images/placeholder-poster.svg') }}" 
+                 alt="{{ $film->titre }}" 
+                 class="absolute inset-0 w-full h-full object-cover">
+        @endif
         
         <!-- Rating Badge -->
         <div class="absolute top-2 left-2 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded">
