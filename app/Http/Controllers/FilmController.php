@@ -99,5 +99,4 @@ class FilmController extends Controller
     }
 
 
-    // N'oubliez pas edit, update, et destroy...
 }
