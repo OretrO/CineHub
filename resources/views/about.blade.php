@@ -96,22 +96,22 @@
         <!-- Sidebar Stats -->
         <div class="space-y-6">
             <div class="bg-gradient-to-br from-pink-600 to-purple-700 rounded-xl p-8 text-center">
-                <div class="text-5xl font-bold text-white mb-2">10K+</div>
+                <div class="text-5xl font-bold text-white mb-2">20</div>
                 <div class="text-pink-100 text-sm font-medium">Films référencés</div>
             </div>
 
             <div class="bg-gradient-to-br from-blue-600 to-cyan-700 rounded-xl p-8 text-center">
-                <div class="text-5xl font-bold text-white mb-2">5K+</div>
+                <div class="text-5xl font-bold text-white mb-2">4</div>
                 <div class="text-blue-100 text-sm font-medium">Utilisateurs actifs</div>
             </div>
 
             <div class="bg-gradient-to-br from-purple-600 to-indigo-700 rounded-xl p-8 text-center">
-                <div class="text-5xl font-bold text-white mb-2">50K+</div>
+                <div class="text-5xl font-bold text-white mb-2">20</div>
                 <div class="text-purple-100 text-sm font-medium">Critiques publiées</div>
             </div>
 
             <div class="bg-gradient-to-br from-green-600 to-emerald-700 rounded-xl p-8 text-center">
-                <div class="text-5xl font-bold text-white mb-2">24/7</div>
+                <div class="text-5xl font-bold text-white mb-2">Mercredi Après-midi</div>
                 <div class="text-green-100 text-sm font-medium">Disponibilité</div>
             </div>
         </div>
