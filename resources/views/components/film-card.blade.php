@@ -1,31 +1,33 @@
 @props(['film'])
 
-<div class="group cursor-pointer">
+<a href="{{ route('films.show', $film->id) }}" class="group cursor-pointer block">
     <div class="relative aspect-[2/3] rounded-lg overflow-hidden bg-gray-800 mb-3">
         <!-- Image du film -->
         @if(isset($film->image) && $film->image)
             <img src="{{ asset('images/posters/' . $film->image) }}" 
                  alt="{{ $film->titre }}" 
-                 class="absolute inset-0 w-full h-full object-cover"
-                 onerror="this.onerror=null; this.src='{{ asset('images/placeholder-poster.svg') }}'">
-        @else
-            <img src="{{ asset('images/placeholder-poster.svg') }}" 
-                 alt="{{ $film->titre }}" 
                  class="absolute inset-0 w-full h-full object-cover">
+        @else
+            <!-- Placeholder pour l'image -->
+            <div class="absolute inset-0 bg-gradient-to-br from-gray-700 to-gray-900 flex items-center justify-center">
+                <svg class="w-16 h-16 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"/>
+                </svg>
+            </div>
         @endif
         
         <!-- Rating Badge -->
-        <div class="absolute top-2 left-2 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded">
+        <div class="absolute top-2 left-2 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded pointer-events-none z-10">
             {{ number_format($film->note * 20, 0) }}%
         </div>
 
         <!-- Duration Badge -->
-        <div class="absolute top-2 right-2 bg-black bg-opacity-70 text-white text-xs px-2 py-1 rounded">
+        <div class="absolute top-2 right-2 bg-black bg-opacity-70 text-white text-xs px-2 py-1 rounded pointer-events-none z-10">
             {{ $film->duree }}min
         </div>
 
         <!-- Hover Overlay -->
-        <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-70 transition-all duration-300 flex flex-col items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-70 transition-all duration-300 flex flex-col items-center justify-center p-4 pointer-events-none">
             <svg class="w-16 h-16 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 mb-4" fill="currentColor" viewBox="0 0 20 20">
                 <path d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"/>
             </svg>
@@ -45,5 +47,5 @@
         </svg>
         <span class="text-gray-400 text-xs">{{ number_format($film->note, 1) }}/5</span>
     </div>
-</div>
+</a>
 

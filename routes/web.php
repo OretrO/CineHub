@@ -6,8 +6,9 @@ use Illuminate\Support\Facades\Route;
 
 // Page principale : liste des films
 Route::get('/', [FilmController::class, 'index'])->name('home');
-Route::get('/films', [FilmController::class, 'index'])->name('films.index');
-
+Route::resource('films', FilmController::class)->only([
+    'index', 'show'
+]);
 
 Route::get('/about', function () {
     return view('about');
