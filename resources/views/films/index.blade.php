@@ -24,6 +24,8 @@
 
 @section('title', 'Movies - CineHub')
 
+@section('page-title', 'All Movies')
+
 @section('content')
 <div class="px-8 py-6">
     <!-- Success Message -->
@@ -94,7 +96,6 @@
                     </a>
                 @endif
             </form>
-
             @if($search)
                 <div class="mt-4">
                     <p class="text-gray-400">

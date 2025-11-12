@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Film;
+use App\Models\Watchlist;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
 
@@ -88,7 +89,14 @@ class FilmController extends Controller
     public function show($id)
     {
         $film = Film::findOrFail($id);
-        return view('films.show', compact('film'));
+        
+        // Vérifier si le film est dans la watchlist
+        $sessionId = $request->session()->getId();
+        $isInWatchlist = Watchlist::where('film_id', $id)
+            ->where('session_id', $sessionId)
+            ->exists();
+        
+        return view('films.show', compact('film', 'isInWatchlist'));
     }
 
     public function destroy($id)
