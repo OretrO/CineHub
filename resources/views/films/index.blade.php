@@ -2,13 +2,12 @@
 
 @section('title', 'Movies - CineHub')
 
+@section('page-title', 'All Movies')
+
 @section('content')
 <div class="px-8 py-6">
-    <!-- Page Title -->
+    <!-- Search Form -->
     <div class="mb-8">
-        <h1 class="text-3xl font-bold text-white mb-4">All Movies</h1>
-        
-        <!-- Search Form -->
         <div class="max-w-2xl">
             <form method="GET" action="{{ route('films.index') }}" class="flex gap-3">
                 <div class="flex-1 relative">
@@ -37,7 +36,6 @@
                     </a>
                 @endif
             </form>
-
             @if($search)
                 <div class="mt-4">
                     <p class="text-gray-400">

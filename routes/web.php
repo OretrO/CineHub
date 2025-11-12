@@ -1,14 +1,20 @@
 <?php
 
 use App\Http\Controllers\FilmController;
+use App\Http\Controllers\WatchlistController;
 use Illuminate\Support\Facades\Route;
 
 
 // Page principale : liste des films
 Route::get('/', [FilmController::class, 'index'])->name('home');
 Route::resource('films', FilmController::class)->only([
-    'index', 'show'
+    'index', 'show', 'destroy'
 ]);
+
+// Watchlist routes
+Route::get('/watchlist', [WatchlistController::class, 'index'])->name('watchlist.index');
+Route::post('/watchlist/{film}', [WatchlistController::class, 'store'])->name('watchlist.store');
+Route::delete('/watchlist/{film}', [WatchlistController::class, 'destroy'])->name('watchlist.destroy');
 
 Route::get('/about', function () {
     return view('about');
