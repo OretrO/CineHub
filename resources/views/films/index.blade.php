@@ -1,74 +1,114 @@
-<!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Liste des Films</title>
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f4f4f5; /* Couleur de fond gris clair */
-        }
-    </style>
-</head>
-<body class="antialiased">
-<div class="container mx-auto px-4 py-8">
+@extends('layouts.app')
 
-    <h1 class="text-4xl font-bold text-gray-800 text-center mb-10">
-        Catalogue de Films
-    </h1>
+@section('title', 'Films - CineHub')
 
-    <!-- Formulaire de recherche -->
-    <form method="GET" action="{{ route('films.index') }}" class="mb-8 flex justify-center gap-4">
-        <input
-            type="text"
-            name="search"
-            value="{{ $search ?? '' }}"
-            placeholder="Rechercher par titre, réalisateur, genre..."
-            class="px-4 py-2 border rounded-lg w-80"
-        >
-        <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
-            Rechercher
-        </button>
-
-        @if($search)
-            <a
-                href="{{ route('films.index') }}"
-                class="px-4 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition"
-            >
-                Réinitialiser
-            </a>
-        @endif
-    </form>
-
-    <!-- Message si recherche active -->
-    @if($search)
-        <div class="mb-6 text-center">
-            <p class="text-gray-600">
-                Résultats pour : <strong class="text-blue-600">"{{ $search }}"</strong>
-                <span class="text-gray-400">({{ $films->count() }} film(s) trouvé(s))</span>
-            </p>
-        </div>
-    @endif
-
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-
-        @forelse ($films as $film)
-
-            <x-film-card :film="$film" />
-
-        @empty
-            <p class="col-span-full text-center text-gray-500 text-lg">
+@section('content')
+<div class="px-8 py-6">
+    <!-- Page Title -->
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-white mb-4">Catalogue de Films</h1>
+        
+        <!-- Search Form -->
+        <div class="max-w-2xl">
+            <form method="GET" action="{{ route('films.index') }}" class="flex gap-3">
+                <div class="flex-1 relative">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+                    <input
+                        type="text"
+                        name="search"
+                        value="{{ $search ?? '' }}"
+                        placeholder="Rechercher par titre, réalisateur, genre..."
+                        class="w-full bg-gray-800 text-gray-100 rounded-lg pl-10 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-pink-600 placeholder-gray-500"
+                    >
+                </div>
+                <button type="submit" class="px-6 py-3 bg-pink-600 text-white rounded-lg hover:bg-pink-700 transition-colors font-medium">
+                    Rechercher
+                </button>
                 @if($search)
-                    Aucun film ne correspond à votre recherche "{{ $search }}".
-                @else
-                    Aucun film n'a été trouvé dans la base de données.
+                    <a
+                        href="{{ route('films.index') }}"
+                        class="px-6 py-3 bg-gray-700 text-white rounded-lg hover:bg-gray-600 transition-colors font-medium"
+                    >
+                        Réinitialiser
+                    </a>
                 @endif
-            </p>
-        @endforelse
+            </form>
+
+            @if($search)
+                <div class="mt-4">
+                    <p class="text-gray-400">
+                        Résultats pour : <strong class="text-pink-500">"{{ $search }}"</strong>
+                        <span class="text-gray-500">({{ $films->count() }} film(s) trouvé(s))</span>
+                    </p>
+                </div>
+            @endif
+        </div>
     </div>
 
+    <!-- Films Grid -->
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-6">
+        @forelse ($films as $film)
+            <div class="group cursor-pointer">
+                <div class="relative aspect-[2/3] rounded-lg overflow-hidden bg-gray-800 mb-3">
+                    <!-- Placeholder pour l'image -->
+                    <div class="absolute inset-0 bg-gradient-to-br from-gray-700 to-gray-900 flex items-center justify-center">
+                        <svg class="w-16 h-16 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"/>
+                        </svg>
+                    </div>
+                    
+                    <!-- Rating Badge -->
+                    <div class="absolute top-2 left-2 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded">
+                        {{ number_format($film->note * 20, 0) }}%
+                    </div>
+
+                    <!-- Duration Badge -->
+                    <div class="absolute top-2 right-2 bg-black bg-opacity-70 text-white text-xs px-2 py-1 rounded">
+                        {{ $film->duree }}min
+                    </div>
+
+                    <!-- Hover Overlay -->
+                    <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-70 transition-all duration-300 flex flex-col items-center justify-center p-4">
+                        <svg class="w-16 h-16 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 mb-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"/>
+                        </svg>
+                        <p class="text-white text-xs text-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 line-clamp-3">
+                            {{ $film->synopsis }}
+                        </p>
+                    </div>
+                </div>
+
+                <h3 class="text-white font-medium text-sm group-hover:text-pink-500 transition-colors line-clamp-2 mb-1">
+                    {{ $film->titre }}
+                </h3>
+                <p class="text-gray-500 text-xs">{{ $film->date_sortie->format('Y') }}</p>
+                <div class="flex items-center gap-1 mt-1">
+                    <svg class="w-4 h-4 text-yellow-500" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                    </svg>
+                    <span class="text-gray-400 text-xs">{{ number_format($film->note, 1) }}/5</span>
+                </div>
+            </div>
+        @empty
+            <div class="col-span-full">
+                <div class="text-center py-16">
+                    <svg class="w-24 h-24 text-gray-700 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"/>
+                    </svg>
+                    <p class="text-gray-500 text-lg">
+                        @if($search)
+                            Aucun film ne correspond à votre recherche "{{ $search }}".
+                        @else
+                            Aucun film n'a été trouvé dans la base de données.
+                        @endif
+                    </p>
+                </div>
+            </div>
+        @endforelse
+    </div>
 </div>
-</body>
-</html>
+@endsection
