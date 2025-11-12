@@ -1,124 +1,101 @@
 @extends('layouts.app')
 
-@section('title', 'Accueil')
-
-@push('styles')
-    <style>
-        .hero {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 4rem 2rem;
-            border-radius: 10px;
-            text-align: center;
-            margin-bottom: 3rem;
-        }
-
-        .hero h2 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            margin-bottom: 2rem;
-        }
-
-        .btn {
-            background: white;
-            color: #667eea;
-            padding: 0.8rem 2rem;
-            border-radius: 5px;
-            text-decoration: none;
-            font-weight: bold;
-            display: inline-block;
-            transition: transform 0.3s;
-        }
-
-        .btn:hover {
-            transform: translateY(-2px);
-        }
-
-        .features {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .feature-card {
-            background: white;
-            padding: 2rem;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            transition: transform 0.3s;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .feature-card h3 {
-            color: #667eea;
-            margin-bottom: 1rem;
-            font-size: 1.5rem;
-        }
-
-        .feature-card p {
-            color: #666;
-            line-height: 1.8;
-        }
-
-        .icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-        }
-    </style>
-@endpush
+@section('title', 'Discover - CineHub')
 
 @section('content')
-    <div class="hero">
-        <h2>Bienvenue sur CinéHub</h2>
-        <p>Votre destination ultime pour tout ce qui concerne le cinéma</p>
-        <a href="{{ route('about') }}" class="btn">Découvrir plus</a>
-    </div>
-
-    <h2 style="text-align: center; margin-bottom: 2rem; color: #333;">Pourquoi choisir CinéHub ?</h2>
-
-    <div class="features">
-        <div class="feature-card">
-            <div class="icon">🎥</div>
-            <h3>Large catalogue</h3>
-            <p>Découvrez des milliers de films et séries, des classiques intemporels aux dernières sorties. Notre bibliothèque est constamment mise à jour pour vous offrir le meilleur du cinéma.</p>
-        </div>
-
-        <div class="feature-card">
-            <div class="icon">⭐</div>
-            <h3>Critiques et notes</h3>
-            <p>Consultez les avis de la communauté et partagez vos propres critiques. Aidez les autres cinéphiles à découvrir leurs prochains films préférés.</p>
-        </div>
-
-        <div class="feature-card">
-            <div class="icon">📱</div>
-            <h3>Accessible partout</h3>
-            <p>Profitez de CinéHub sur tous vos appareils : ordinateur, tablette ou smartphone. Votre expérience cinéma vous suit partout.</p>
-        </div>
-
-        <div class="feature-card">
-            <div class="icon">🎬</div>
-            <h3>Recommandations personnalisées</h3>
-            <p>Notre algorithme intelligent vous suggère des films adaptés à vos goûts. Découvrez de nouveaux horizons cinématographiques.</p>
-        </div>
-
-        <div class="feature-card">
-            <div class="icon">👥</div>
-            <h3>Communauté active</h3>
-            <p>Rejoignez une communauté passionnée de cinéphiles. Partagez vos coups de cœur et participez aux discussions.</p>
-        </div>
-
-        <div class="feature-card">
-            <br>
-            <h3>Toujours à jour</h3>
-            <p>Restez informé des dernières sorties cinéma et des actualités du 7ème art. Ne ratez plus aucune première.</p>
+<div class="px-8 py-6">
+    <!-- Section Title -->
+    <div class="mb-6">
+        <h2 class="text-2xl font-bold text-white mb-2">Discover</h2>
+        <div class="flex gap-4 text-sm">
+            <a href="#" class="text-pink-500 font-medium border-b-2 border-pink-500 pb-1">Top Movies Last Week</a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors">Top TV Shows Last Week</a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors flex items-center gap-1">
+                More
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                </svg>
+            </a>
         </div>
     </div>
+
+    <!-- Movies Grid -->
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-6">
+        @for ($i = 0; $i < 12; $i++)
+        <div class="group cursor-pointer">
+            <div class="relative aspect-[2/3] rounded-lg overflow-hidden bg-gray-800 mb-3">
+                <!-- Image placeholder -->
+                <img src="{{ asset('images/placeholder-poster.svg') }}" 
+                     alt="Film {{ $i + 1 }}" 
+                     class="absolute inset-0 w-full h-full object-cover">
+                
+                <!-- Rating Badge -->
+                <div class="absolute top-2 left-2 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded">
+                    {{ rand(70, 99) }}%
+                </div>
+
+                <!-- Hover Overlay -->
+                <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-60 transition-all duration-300 flex items-center justify-center">
+                    <svg class="w-16 h-16 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <h3 class="text-white font-medium text-sm group-hover:text-pink-500 transition-colors line-clamp-2">
+                Film {{ $i + 1 }}
+            </h3>
+            <p class="text-gray-500 text-xs mt-1">{{ 2018 + rand(0, 7) }}</p>
+        </div>
+        @endfor
+    </div>
+
+    <!-- Featured Banners Section -->
+    <div class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Banner 1 -->
+        <div class="relative h-64 rounded-xl overflow-hidden">
+            <img src="{{ asset('images/placeholder-banner.svg') }}" 
+                 alt="Featured Content" 
+                 class="absolute inset-0 w-full h-full object-cover">
+        </div>
+
+        <!-- Banner 2 -->
+        <div class="relative h-64 rounded-xl overflow-hidden">
+            <img src="{{ asset('images/placeholder-banner.svg') }}" 
+                 alt="Popular Series" 
+                 class="absolute inset-0 w-full h-full object-cover">
+        </div>
+    </div>
+
+    <!-- Top TV Shows Section -->
+    <div class="mt-12">
+        <h2 class="text-2xl font-bold text-white mb-6">Top TV Shows Last Week</h2>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-6">
+            @for ($i = 0; $i < 6; $i++)
+            <div class="group cursor-pointer">
+                <div class="relative aspect-[2/3] rounded-lg overflow-hidden bg-gray-800 mb-3">
+                    <img src="{{ asset('images/placeholder-poster.svg') }}" 
+                         alt="TV Show {{ $i + 1 }}" 
+                         class="absolute inset-0 w-full h-full object-cover">
+                    
+                    <div class="absolute top-2 left-2 bg-blue-600 text-white text-xs font-bold px-2 py-1 rounded">
+                        {{ rand(75, 95) }}%
+                    </div>
+
+                    <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-60 transition-all duration-300 flex items-center justify-center">
+                        <svg class="w-16 h-16 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <h3 class="text-white font-medium text-sm group-hover:text-pink-500 transition-colors line-clamp-2">
+                    TV Show {{ $i + 1 }}
+                </h3>
+                <p class="text-gray-500 text-xs mt-1">S{{ rand(1, 5) }} • {{ 2019 + rand(0, 6) }}</p>
+            </div>
+            @endfor
+        </div>
+    </div>
+</div>
 @endsection

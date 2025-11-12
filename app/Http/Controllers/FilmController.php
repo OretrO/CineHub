@@ -11,14 +11,11 @@ class FilmController extends Controller
 
     public function index(Request $request)
     {
-
-        $search = $request->input('search');
-
-
-        if (!$search) {
+        if ($request->exists('search')){
+            $search = $request->input('search');
+        } else {
             $search = $request->cookie('film_search');
         }
-
 
         $query = Film::orderBy('date_sortie', 'desc');
 
