@@ -48,4 +48,11 @@ class FilmController extends Controller
         $film = Film::findOrFail($id);
         return view('films.show', compact('film'));
     }
+
+    public function destroy($id)
+    {
+        $film = Film::findOrFail($id);
+        $film->delete();
+        return redirect()->route('films.index')->with('success', 'Film supprimé avec succès.');
+    }
 }
