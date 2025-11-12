@@ -24,12 +24,10 @@
         @for ($i = 0; $i < 12; $i++)
         <div class="group cursor-pointer">
             <div class="relative aspect-[2/3] rounded-lg overflow-hidden bg-gray-800 mb-3">
-                <!-- Placeholder pour l'image -->
-                <div class="absolute inset-0 bg-gradient-to-br from-gray-700 to-gray-900 flex items-center justify-center">
-                    <svg class="w-16 h-16 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"/>
-                    </svg>
-                </div>
+                <!-- Image placeholder -->
+                <img src="{{ asset('images/placeholder-poster.svg') }}" 
+                     alt="Film {{ $i + 1 }}" 
+                     class="absolute inset-0 w-full h-full object-cover">
                 
                 <!-- Rating Badge -->
                 <div class="absolute top-2 left-2 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded">
@@ -55,28 +53,17 @@
     <!-- Featured Banners Section -->
     <div class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-6">
         <!-- Banner 1 -->
-        <div class="relative h-64 rounded-xl overflow-hidden bg-gradient-to-r from-purple-900 to-pink-900">
-            <div class="absolute inset-0 flex items-center justify-center">
-                <div class="text-center">
-                    <svg class="w-20 h-20 text-white mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                    </svg>
-                    <h3 class="text-white text-xl font-bold">Featured Content</h3>
-                </div>
-            </div>
+        <div class="relative h-64 rounded-xl overflow-hidden">
+            <img src="{{ asset('images/placeholder-banner.svg') }}" 
+                 alt="Featured Content" 
+                 class="absolute inset-0 w-full h-full object-cover">
         </div>
 
         <!-- Banner 2 -->
-        <div class="relative h-64 rounded-xl overflow-hidden bg-gradient-to-r from-blue-900 to-cyan-900">
-            <div class="absolute inset-0 flex items-center justify-center">
-                <div class="text-center">
-                    <svg class="w-20 h-20 text-white mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-                    </svg>
-                    <h3 class="text-white text-xl font-bold">Popular Series</h3>
-                </div>
-            </div>
+        <div class="relative h-64 rounded-xl overflow-hidden">
+            <img src="{{ asset('images/placeholder-banner.svg') }}" 
+                 alt="Popular Series" 
+                 class="absolute inset-0 w-full h-full object-cover">
         </div>
     </div>
 
@@ -87,11 +74,9 @@
             @for ($i = 0; $i < 6; $i++)
             <div class="group cursor-pointer">
                 <div class="relative aspect-[2/3] rounded-lg overflow-hidden bg-gray-800 mb-3">
-                    <div class="absolute inset-0 bg-gradient-to-br from-gray-700 to-gray-900 flex items-center justify-center">
-                        <svg class="w-16 h-16 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-                        </svg>
-                    </div>
+                    <img src="{{ asset('images/placeholder-poster.svg') }}" 
+                         alt="TV Show {{ $i + 1 }}" 
+                         class="absolute inset-0 w-full h-full object-cover">
                     
                     <div class="absolute top-2 left-2 bg-blue-600 text-white text-xs font-bold px-2 py-1 rounded">
                         {{ rand(75, 95) }}%

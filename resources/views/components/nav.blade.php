@@ -15,17 +15,7 @@
     <div class="flex-1 py-6">
         <div class="px-4 mb-6">
             <a href="{{ route('home') }}"
-               class="flex items-center gap-3 px-4 py-3 rounded-lg transition-colors {{ request()->routeIs('home') ? 'bg-pink-600 text-white' : 'text-gray-400 hover:bg-gray-800 hover:text-white' }}">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"/>
-                </svg>
-                <span class="font-medium">Discover</span>
-            </a>
-        </div>
-
-        <div class="px-4 mb-2">
-            <a href="{{ route('films.index') }}"
-               class="flex items-center gap-3 px-4 py-3 rounded-lg transition-colors {{ request()->routeIs('films.index') ? 'bg-pink-600 text-white' : 'text-gray-400 hover:bg-gray-800 hover:text-white' }}">
+               class="flex items-center gap-3 px-4 py-3 rounded-lg transition-colors {{ request()->routeIs('home') || request()->routeIs('films.index') ? 'bg-pink-600 text-white' : 'text-gray-400 hover:bg-gray-800 hover:text-white' }}">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"/>
                 </svg>
