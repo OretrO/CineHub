@@ -12,6 +12,7 @@ class FilmController extends Controller
 
     public function index(Request $request)
     {
+        // Logique de recherche (identique à la vôtre)
         if ($request->exists('search')){
             $search = $request->input('search');
         } else {
@@ -20,22 +21,18 @@ class FilmController extends Controller
 
         $query = Film::orderBy('date_sortie', 'desc');
 
-
         if ($search) {
             $query->where('titre', 'like', "%{$search}%")
                 ->orWhere('realisateur', 'like', "%{$search}%")
                 ->orWhere('genre', 'like', "%{$search}%");
         }
 
-
         $films = $query->get();
-
 
         $response = response()->view('films.index', [
             'films' => $films,
             'search' => $search,
         ]);
-
 
         if ($search) {
             $response->cookie('film_search', $search, 60 * 24 * 30); // 30 jours
@@ -44,7 +41,52 @@ class FilmController extends Controller
         return $response;
     }
 
-    public function show(Request $request, $id)
+    /**
+     * Affiche le formulaire de création d'un film.
+     */
+    public function create()
+    {
+        return view('films.create');
+    }
+
+    /**
+     * Enregistre un nouveau film en base de données.
+     */
+    public function store(Request $request)
+    {
+        // 1. Validation (utilise les règles du modèle, y compris la nouvelle règle 'image')
+        $validated = $request->validate(Film::$rules);
+
+        // 2. Gestion de l'upload de l'image
+        if ($request->hasFile('image')) {
+            $file = $request->file('image');
+
+            // On crée un nom de fichier unique pour éviter les conflits
+            $filename = time() . '_' . $file->getClientOriginalName();
+
+            // On déplace le fichier vers public/images/posters
+            // (Assurez-vous que ce dossier existe et est inscriptible !)
+            $file->move(public_path('images/posters'), $filename);
+
+            // On ajoute le nom du fichier au tableau $validated pour l'enregistrement
+            $validated['image'] = $filename;
+        }
+
+        // 3. Création du film en base de données
+        // $validated contient maintenant : titre, synopsis, ... ET le nom de l'image
+        Film::create($validated);
+
+        // 4. Redirection avec message de succès
+        return redirect()->route('films.index')
+            ->with('success', 'Le film a été ajouté avec succès.');
+    }
+
+
+    /**
+     * Affiche les détails d'un film (exemple)
+     * Vous en aurez besoin si vous cliquez sur une carte de film
+     */
+    public function show($id)
     {
         $film = Film::findOrFail($id);
         
@@ -56,4 +98,13 @@ class FilmController extends Controller
         
         return view('films.show', compact('film', 'isInWatchlist'));
     }
+
+    public function destroy($id)
+    {
+        $film = Film::findOrFail($id);
+        $film->delete();
+        return redirect()->route('films.index')->with('success', 'Film supprimé avec succès.');
+    }
+
+
 }
