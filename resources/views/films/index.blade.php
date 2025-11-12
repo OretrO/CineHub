@@ -7,7 +7,25 @@
     <!-- Page Title -->
     <div class="mb-8">
         <h1 class="text-3xl font-bold text-white mb-4">All Movies</h1>
-        
+        <div class="mb-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <h1 class="text-3xl font-bold text-white">All Movies</h1>
+
+            <!-- === BOUTON AJOUTÉ === -->
+            <a
+                href="{{ route('films.create') }}"
+                class="px-6 py-3 bg-pink-600 text-white rounded-lg hover:bg-pink-700 transition-colors font-medium shadow-md w-full md:w-auto text-center"
+            >
+                + Ajouter un film
+            </a>
+        </div>
+
+        <!-- === MESSAGE DE SUCCÈS AJOUTÉ === -->
+        @if (session('success'))
+            <div class="mb-6 bg-green-800 border border-green-600 text-green-100 px-4 py-3 rounded-lg relative" role="alert">
+                <strong class="font-bold">Succès !</strong>
+                <span class="block sm:inline">{{ session('success') }}</span>
+            </div>
+        @endif
         <!-- Search Form -->
         <div class="max-w-2xl">
             <form method="GET" action="{{ route('films.index') }}" class="flex gap-3">
@@ -56,16 +74,16 @@
                 <div class="relative aspect-[2/3] rounded-lg overflow-hidden bg-gray-800 mb-3">
                     <!-- Image du film -->
                     @if(isset($film->image) && $film->image)
-                        <img src="{{ asset('images/posters/' . $film->image) }}" 
-                             alt="{{ $film->titre }}" 
+                        <img src="{{ asset('images/posters/' . $film->image) }}"
+                             alt="{{ $film->titre }}"
                              class="absolute inset-0 w-full h-full object-cover"
                              onerror="this.onerror=null; this.src='{{ asset('images/placeholder-poster.svg') }}'">
                     @else
-                        <img src="{{ asset('images/placeholder-poster.svg') }}" 
-                             alt="{{ $film->titre }}" 
+                        <img src="{{ asset('images/placeholder-poster.svg') }}"
+                             alt="{{ $film->titre }}"
                              class="absolute inset-0 w-full h-full object-cover">
                     @endif
-                    
+
                     <!-- Rating Badge -->
                     <div class="absolute top-2 left-2 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded">
                         {{ number_format($film->note * 20, 0) }}%
@@ -90,7 +108,7 @@
                 <h3 class="text-white font-medium text-sm group-hover:text-pink-500 transition-colors line-clamp-2 mb-1">
                     {{ $film->titre }}
                 </h3>
-                <p class="text-gray-500 text-xs">{{ $film->date_sortie->format('Y') }}</p>
+                <p class="text-gray-500 text-xs">{{ $film->date_sortie->format('YYYY') }}</p>
                 <div class="flex items-center gap-1 mt-1">
                     <svg class="w-4 h-4 text-yellow-500" fill="currentColor" viewBox="0 0 20 20">
                         <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
