@@ -2,8 +2,43 @@
 
 @section('title', $film->titre . ' - CineHub')
 
+@section('page-title', $film->titre)
+
 @section('content')
 <div class="px-8 py-6">
+    <!-- Success/Info Messages -->
+    @if(session('success'))
+        <div class="mb-6 bg-green-600 text-white px-6 py-4 rounded-lg flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <span class="font-semibold">{{ session('success') }}</span>
+            </div>
+            <button onclick="this.parentElement.remove()" class="text-white hover:text-gray-200">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+    @endif
+
+    @if(session('info'))
+        <div class="mb-6 bg-blue-600 text-white px-6 py-4 rounded-lg flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <span class="font-semibold">{{ session('info') }}</span>
+            </div>
+            <button onclick="this.parentElement.remove()" class="text-white hover:text-gray-200">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+    @endif
+
     <!-- Film Header -->
     <div class="mb-8">
         <a href="{{ route('films.index') }}" class="inline-flex items-center text-gray-400 hover:text-white transition-colors mb-4">
@@ -21,8 +56,8 @@
             <div class="sticky top-24">
                 <div class="relative aspect-[2/3] rounded-xl overflow-hidden bg-gray-800 shadow-2xl">
                     @if(isset($film->image) && $film->image)
-                        <img src="{{ asset('images/posters/' . $film->image) }}" 
-                             alt="{{ $film->titre }}" 
+                        <img src="{{ asset('images/posters/' . $film->image) }}"
+                             alt="{{ $film->titre }}"
                              class="w-full h-full object-cover"
                              onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'absolute inset-0 bg-gradient-to-br from-gray-700 to-gray-900 flex items-center justify-center\'><svg class=\'w-24 h-24 text-gray-600\' fill=\'none\' stroke=\'currentColor\' viewBox=\'0 0 24 24\'><path stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'2\' d=\'M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z\'/></svg></div>';">
                     @else
@@ -32,7 +67,7 @@
                             </svg>
                         </div>
                     @endif
-                    
+
                     <!-- Rating Badge -->
                     <div class="absolute top-4 left-4 bg-red-600 text-white text-sm font-bold px-3 py-2 rounded-lg shadow-lg">
                         {{ number_format($film->note * 20, 0) }}%
@@ -41,22 +76,41 @@
 
                 <!-- Action Buttons -->
                 <div class="mt-6 space-y-3">
-                    <button class="w-full bg-gradient-to-r from-pink-600 to-red-600 text-white font-semibold py-3 rounded-lg hover:from-pink-700 hover:to-red-700 transition-all duration-300 flex items-center justify-center gap-2">
+                    <a href="https://sharecloudy.com/iframe/3cSEEHEDxr" class="w-full bg-gradient-to-r from-pink-600 to-red-600 text-white font-semibold py-3 rounded-lg hover:from-pink-700 hover:to-red-700 transition-all duration-300 flex items-center justify-center gap-2">
                         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                             <path d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"/>
                         </svg>
                         Regarder
-                    </button>
-                    
-                    <button class="w-full bg-gray-800 text-white font-semibold py-3 rounded-lg hover:bg-gray-700 transition-colors flex items-center justify-center gap-2">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-                        </svg>
-                        Ma liste
-                    </button>
-                    
+                    </a>
+
+                    <!-- Watchlist Button (Add or Remove) -->
+                    @if($isInWatchlist)
+                        <!-- Remove from Watchlist -->
+                        <form action="{{ route('watchlist.destroy', $film->id) }}" method="POST">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="w-full bg-yellow-600 text-white font-semibold py-3 rounded-lg hover:bg-yellow-700 transition-colors flex items-center justify-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                Dans ma liste
+                            </button>
+                        </form>
+                    @else
+                        <!-- Add to Watchlist -->
+                        <form action="{{ route('watchlist.store', $film->id) }}" method="POST">
+                            @csrf
+                            <button type="submit" class="w-full bg-gray-800 text-white font-semibold py-3 rounded-lg hover:bg-gray-700 transition-colors flex items-center justify-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                                </svg>
+                                Ajouter à ma liste
+                            </button>
+                        </form>
+                    @endif
+
                     <!-- Delete Button -->
-                    <form action="{{ route('films.destroy', $film->id) }}" method="POST" 
+                    <form action="{{ route('films.destroy', $film->id) }}" method="POST"
                           onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer ce film ?');">
                         @csrf
                         @method('DELETE')
@@ -97,12 +151,12 @@
                     <div class="text-gray-400 text-sm mb-1">Genre</div>
                     <div class="text-white font-semibold">{{ $film->genre }}</div>
                 </div>
-                
+
                 <div class="bg-gray-800 rounded-lg p-4">
                     <div class="text-gray-400 text-sm mb-1">Réalisateur</div>
                     <div class="text-white font-semibold">{{ $film->realisateur }}</div>
                 </div>
-                
+
                 <div class="bg-gray-800 rounded-lg p-4">
                     <div class="text-gray-400 text-sm mb-1">Sortie</div>
                     <div class="text-white font-semibold">{{ $film->date_sortie->format('d/m/Y') }}</div>

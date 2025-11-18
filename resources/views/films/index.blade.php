@@ -24,6 +24,8 @@
 
 @section('title', 'Movies - CineHub')
 
+@section('page-title', 'All Movies')
+
 @section('content')
 <div class="px-8 py-6">
     <!-- Success Message -->
@@ -45,8 +47,25 @@
 
     <!-- Page Title -->
     <div class="mb-8">
-        <h1 class="text-3xl font-bold text-white mb-4">All Movies</h1>
+        <div class="mb-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <h1 class="text-3xl font-bold text-white mb-4 md:mb-0">All Movies</h1>
 
+            <!-- === BOUTON AJOUTÉ === -->
+            <a
+                href="{{ route('films.create') }}"
+                class="px-6 py-3 bg-pink-600 text-white rounded-lg hover:bg-pink-700 transition-colors font-medium shadow-md w-full md:w-auto text-center"
+            >
+                + Ajouter un film
+            </a>
+        </div>
+
+        <!-- === MESSAGE DE SUCCÈS AJOUTÉ === -->
+        @if (session('success'))
+            <div class="mb-6 bg-green-800 border border-green-600 text-green-100 px-4 py-3 rounded-lg relative" role="alert">
+                <strong class="font-bold">Succès !</strong>
+                <span class="block sm:inline">{{ session('success') }}</span>
+            </div>
+        @endif
         <!-- Search Form -->
         <div class="max-w-2xl">
             <form method="GET" action="{{ route('films.index') }}" class="flex gap-3">
@@ -69,14 +88,13 @@
                 </button>
                 @if($search)
                     <a
-                        href="{{ route('films.index') }}"
+                        href="{{ route('films.index', ['reset' => 1]) }}"
                         class="px-6 py-3 bg-gray-700 text-white rounded-lg hover:bg-gray-600 transition-colors font-medium"
                     >
                         Réinitialiser
                     </a>
                 @endif
             </form>
-
             @if($search)
                 <div class="mt-4">
                     <p class="text-gray-400">
