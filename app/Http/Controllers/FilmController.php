@@ -8,7 +8,9 @@ use Illuminate\Support\Facades\Cookie;
 
 class FilmController extends Controller
 {
-
+    // --------------------------
+    //      LISTE DES FILMS
+    // --------------------------
     public function index(Request $request)
     {
         if ($request->exists('search')){
@@ -33,18 +35,24 @@ class FilmController extends Controller
         ]);
 
         if ($search) {
-            $response->cookie('film_search', $search, 60 * 24 * 30);
+            $response->cookie('film_search', $search, 60 * 24 * 30); // 30 jours
         }
 
         return $response;
     }
 
+    // --------------------------
+    //        AFFICHAGE FILM
+    // --------------------------
     public function show($id)
     {
         $film = Film::findOrFail($id);
         return view('films.show', compact('film'));
     }
 
+    // --------------------------
+    //        SUPPRESSION FILM
+    // --------------------------
     public function destroy($id)
     {
         $film = Film::findOrFail($id);
@@ -53,7 +61,7 @@ class FilmController extends Controller
     }
 
     // --------------------------
-    //   FORMULAIRE DE MODIF
+    //   FORMULAIRE DE MODIFICATION
     // --------------------------
     public function edit($id)
     {
@@ -62,26 +70,24 @@ class FilmController extends Controller
     }
 
     // --------------------------
-    //        UPDATE FILM
+    //        MISE À JOUR FILM
     // --------------------------
     public function update(Request $request, $id)
     {
         $film = Film::findOrFail($id);
 
+        // Validation
         $request->validate([
-            'titre'        => 'required|string|max:255',
-            'realisateur'  => 'required|string|max:255',
-            'genre'        => 'required|string|max:255',
-            'date_sortie'  => 'required|date',
-            'synopsis'     => 'nullable|string',
+            'titre'       => 'required|string|max:255',
+            'date_sortie' => 'required|date',
+            'synopsis'    => 'nullable|string',
         ]);
 
+        // Mise à jour
         $film->update([
-            'titre'        => $request->titre,
-            'realisateur'  => $request->realisateur,
-            'genre'        => $request->genre,
-            'date_sortie'  => $request->date_sortie,
-            'synopsis'     => $request->synopsis,
+            'titre'       => $request->titre,
+            'date_sortie' => $request->date_sortie,
+            'synopsis'    => $request->synopsis,
         ]);
 
         return redirect()

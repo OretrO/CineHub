@@ -3,17 +3,12 @@
 use App\Http\Controllers\FilmController;
 use Illuminate\Support\Facades\Route;
 
-
 // Page principale : liste des films
 Route::get('/', [FilmController::class, 'index'])->name('home');
 
-// Ressources films : inclut index, show, destroy, edit, update
+// Routes des films
 Route::resource('films', FilmController::class)->only([
-    'index',
-    'show',
-    'destroy',
-    'edit',
-    'update'
+    'index', 'show', 'destroy', 'edit', 'update'
 ]);
 
 // Pages statiques
