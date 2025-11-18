@@ -15,6 +15,8 @@ return new class extends Migration
             $table->id(); // id : identifiant unique auto-incrémenté
             $table->string('titre'); // titre : chaîne de caractères pour le titre
             $table->date('date_sortie'); // date_sortie : stocke uniquement la date
+            $table->string('realisateur')->nullable()->after('titre');
+            $table->string('genre')->nullable()->after('realisateur');
             $table->text('synopsis')->nullable(); // synopsis : texte long, peut être nul
             $table->integer('duree'); // duree : nombre entier pour les minutes
             $table->decimal('note', 3, 1)->nullable(); // note : nombre décimal (ex: 4.5), peut être nul
