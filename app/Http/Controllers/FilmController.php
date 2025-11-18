@@ -86,16 +86,16 @@ class FilmController extends Controller
      * Affiche les détails d'un film (exemple)
      * Vous en aurez besoin si vous cliquez sur une carte de film
      */
-    public function show($id)
+    public function show( Request $request, $id)
     {
         $film = Film::findOrFail($id);
-        
+
         // Vérifier si le film est dans la watchlist
         $sessionId = $request->session()->getId();
         $isInWatchlist = Watchlist::where('film_id', $id)
             ->where('session_id', $sessionId)
             ->exists();
-        
+
         return view('films.show', compact('film', 'isInWatchlist'));
     }
 

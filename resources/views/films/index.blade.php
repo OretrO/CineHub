@@ -47,9 +47,8 @@
 
     <!-- Page Title -->
     <div class="mb-8">
-        <h1 class="text-3xl font-bold text-white mb-4">All Movies</h1>
         <div class="mb-8 flex flex-col md:flex-row justify-between items-center gap-4">
-            <h1 class="text-3xl font-bold text-white">All Movies</h1>
+            <h1 class="text-3xl font-bold text-white mb-4 md:mb-0">All Movies</h1>
 
             <!-- === BOUTON AJOUTÉ === -->
             <a
