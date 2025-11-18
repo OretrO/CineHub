@@ -9,7 +9,9 @@ use Illuminate\Support\Facades\Cookie;
 
 class FilmController extends Controller
 {
-
+    // --------------------------
+    //      LISTE DES FILMS
+    // --------------------------
     public function index(Request $request)
     {
         // Vérifier si c'est une réinitialisation (paramètre reset=1)
@@ -106,6 +108,9 @@ class FilmController extends Controller
         return view('films.show', compact('film', 'isInWatchlist'));
     }
 
+    // --------------------------
+    //        SUPPRESSION FILM
+    // --------------------------
     public function destroy($id)
     {
         $film = Film::findOrFail($id);
@@ -113,5 +118,38 @@ class FilmController extends Controller
         return redirect()->route('films.index')->with('success', 'Film supprimé avec succès.');
     }
 
+    // --------------------------
+    //   FORMULAIRE DE MODIFICATION
+    // --------------------------
+    public function edit($id)
+    {
+        $film = Film::findOrFail($id);
+        return view('films.edit', compact('film'));
+    }
 
+    // --------------------------
+    //        MISE À JOUR FILM
+    // --------------------------
+    public function update(Request $request, $id)
+    {
+        $film = Film::findOrFail($id);
+
+        // Validation
+        $request->validate([
+            'titre'       => 'required|string|max:255',
+            'date_sortie' => 'required|date',
+            'synopsis'    => 'nullable|string',
+        ]);
+
+        // Mise à jour
+        $film->update([
+            'titre'       => $request->titre,
+            'date_sortie' => $request->date_sortie,
+            'synopsis'    => $request->synopsis,
+        ]);
+
+        return redirect()
+            ->route('films.show', $film->id)
+            ->with('success', 'Film modifié avec succès.');
+    }
 }

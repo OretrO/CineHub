@@ -4,8 +4,8 @@
     <div class="relative aspect-[2/3] rounded-lg overflow-hidden bg-gray-800 mb-3">
         <!-- Image du film -->
         @if(isset($film->image) && $film->image)
-            <img src="{{ asset('images/posters/' . $film->image) }}" 
-                 alt="{{ $film->titre }}" 
+            <img src="{{ asset('images/posters/' . $film->image) }}"
+                 alt="{{ $film->titre }}"
                  class="absolute inset-0 w-full h-full object-cover">
         @else
             <!-- Placeholder pour l'image -->
@@ -15,7 +15,7 @@
                 </svg>
             </div>
         @endif
-        
+
         <!-- Rating Badge -->
         <div class="absolute top-2 left-2 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded pointer-events-none z-10">
             {{ number_format($film->note * 20, 0) }}%
@@ -49,3 +49,10 @@
     </div>
 </a>
 
+<!-- BOUTON MODIFIER -->
+<div class="mt-2">
+    <a href="{{ route('films.edit', $film->id) }}"
+       class="px-3 py-1 bg-yellow-500 text-black rounded hover:bg-yellow-600 text-xs font-medium">
+        Modifier
+    </a>
+</div>
