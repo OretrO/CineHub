@@ -12,6 +12,13 @@ class FilmController extends Controller
 
     public function index(Request $request)
     {
+        // Vérifier si c'est une réinitialisation (paramètre reset=1)
+        if ($request->has('reset')) {
+            // Supprimer le cookie de recherche
+            return redirect()->route('films.index')
+                ->withCookie(cookie()->forget('film_search'));
+        }
+
         // Logique de recherche (identique à la vôtre)
         if ($request->exists('search')){
             $search = $request->input('search');
