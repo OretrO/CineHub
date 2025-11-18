@@ -88,7 +88,7 @@
                 </button>
                 @if($search)
                     <a
-                        href="{{ route('films.index') }}"
+                        href="{{ route('films.index', ['reset' => 1]) }}"
                         class="px-6 py-3 bg-gray-700 text-white rounded-lg hover:bg-gray-600 transition-colors font-medium"
                     >
                         Réinitialiser
