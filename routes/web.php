@@ -9,7 +9,7 @@ Route::get('/', [FilmController::class, 'index'])->name('home');
 
 // Routes des films
 Route::resource('films', FilmController::class)->only([
-    'index', 'show', 'destroy','create', 'store'
+    'index', 'show', 'destroy', 'create', 'store', 'edit', 'update'
 ]);
 
 // Watchlist routes
