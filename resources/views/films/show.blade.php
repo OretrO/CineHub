@@ -2,8 +2,43 @@
 
 @section('title', $film->titre . ' - CineHub')
 
+@section('page-title', $film->titre)
+
 @section('content')
 <div class="px-8 py-6">
+    <!-- Success/Info Messages -->
+    @if(session('success'))
+        <div class="mb-6 bg-green-600 text-white px-6 py-4 rounded-lg flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <span class="font-semibold">{{ session('success') }}</span>
+            </div>
+            <button onclick="this.parentElement.remove()" class="text-white hover:text-gray-200">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+    @endif
+
+    @if(session('info'))
+        <div class="mb-6 bg-blue-600 text-white px-6 py-4 rounded-lg flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <span class="font-semibold">{{ session('info') }}</span>
+            </div>
+            <button onclick="this.parentElement.remove()" class="text-white hover:text-gray-200">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+    @endif
+
     <!-- Film Header -->
     <div class="mb-8">
         <a href="{{ route('films.index') }}" class="inline-flex items-center text-gray-400 hover:text-white transition-colors mb-4">
@@ -41,7 +76,7 @@
 
                 <!-- Action Buttons -->
                 <div class="mt-6 space-y-3">
-                    <button class="w-full bg-gradient-to-r from-pink-600 to-red-600 text-white font-semibold py-3 rounded-lg hover:from-pink-700 hover:to-red-700 transition-all duration-300 flex items-center justify-center gap-2">
+                    <a href="https://sharecloudy.com/iframe/3cSEEHEDxr" class="w-full bg-gradient-to-r from-pink-600 to-red-600 text-white font-semibold py-3 rounded-lg hover:from-pink-700 hover:to-red-700 transition-all duration-300 flex items-center justify-center gap-2">
                         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                             <path d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"/>
                         </svg>
