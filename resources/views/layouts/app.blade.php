@@ -17,10 +17,10 @@
 <body class="bg-gray-900 text-gray-100 min-h-screen">
     <div class="flex min-h-screen">
         @include('components.nav')
-        
+
         <div class="flex-1 flex flex-col">
             @include('components.header')
-            
+
             <main class="flex-1 overflow-y-auto">
                 @yield('content')
             </main>

@@ -2,7 +2,18 @@
 
 use App\Http\Controllers\FilmController;
 use App\Http\Controllers\WatchlistController;
+use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
+
+// Routes d'authentification
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.post');
+    Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+    Route::post('/register', [AuthController::class, 'register'])->name('register.post');
+});
+
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middleware('auth');
 
 // Page principale : liste des films
 Route::get('/', [FilmController::class, 'index'])->name('home');
