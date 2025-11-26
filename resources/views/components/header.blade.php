@@ -21,7 +21,7 @@
                 </svg>
                 </button>
 
-                <div class="w-8 h-8 bg-gradient-to-br from-pink-500 to-purple-600 rounded-full cursor-pointer hover:opacity-80 transition-opacity"></div>
+                <a href="{{ route('profil.show') }}" class="w-8 h-8 bg-gradient-to-br from-pink-500 to-purple-600 rounded-full cursor-pointer hover:opacity-80 transition-opacity block"></a>
 
                 <!-- Bouton déconnexion -->
                 <form method="POST" action="{{ route('logout') }}" class="inline">

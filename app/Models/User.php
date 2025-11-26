@@ -47,4 +47,15 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    /**
+     * Get the user's watchlist items.
+     * Note: Currently uses session_id instead of user_id
+     */
+    public function watchlists()
+    {
+        // Pour l'instant, on retourne une collection vide car la table utilise session_id
+        // Il faudrait ajouter un champ user_id à la table watchlists
+        return $this->hasMany(Watchlist::class, 'user_id');
+    }
 }
