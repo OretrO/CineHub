@@ -26,6 +26,7 @@
             {{ $film->duree }}min
         </div>
 
+
         <!-- Hover Overlay -->
         <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-70 transition-all duration-300 flex flex-col items-center justify-center p-4 pointer-events-none">
             <svg class="w-16 h-16 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 mb-4" fill="currentColor" viewBox="0 0 20 20">
@@ -49,10 +50,5 @@
     </div>
 </a>
 
-<!-- BOUTON MODIFIER -->
-<div class="mt-2">
-    <a href="{{ route('films.edit', $film->id) }}"
-       class="px-3 py-1 bg-yellow-500 text-black rounded hover:bg-yellow-600 text-xs font-medium">
-        Modifier
-    </a>
-</div>
+
+

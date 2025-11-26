@@ -21,8 +21,8 @@
             <div class="sticky top-24">
                 <div class="relative aspect-[2/3] rounded-xl overflow-hidden bg-gray-800 shadow-2xl">
                     @if(isset($film->image) && $film->image)
-                        <img src="{{ asset('images/posters/' . $film->image) }}" 
-                             alt="{{ $film->titre }}" 
+                        <img src="{{ asset('images/posters/' . $film->image) }}"
+                             alt="{{ $film->titre }}"
                              class="w-full h-full object-cover"
                              onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'absolute inset-0 bg-gradient-to-br from-gray-700 to-gray-900 flex items-center justify-center\'><svg class=\'w-24 h-24 text-gray-600\' fill=\'none\' stroke=\'currentColor\' viewBox=\'0 0 24 24\'><path stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'2\' d=\'M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z\'/></svg></div>';">
                     @else
@@ -32,7 +32,7 @@
                             </svg>
                         </div>
                     @endif
-                    
+
                     <!-- Rating Badge -->
                     <div class="absolute top-4 left-4 bg-red-600 text-white text-sm font-bold px-3 py-2 rounded-lg shadow-lg">
                         {{ number_format($film->note * 20, 0) }}%
@@ -47,16 +47,16 @@
                         </svg>
                         Regarder
                     </button>
-                    
+
                     <button class="w-full bg-gray-800 text-white font-semibold py-3 rounded-lg hover:bg-gray-700 transition-colors flex items-center justify-center gap-2">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
                         </svg>
                         Ma liste
                     </button>
-                    
+
                     <!-- Delete Button -->
-                    <form action="{{ route('films.destroy', $film->id) }}" method="POST" 
+                    <form action="{{ route('films.destroy', $film->id) }}" method="POST"
                           onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer ce film ?');">
                         @csrf
                         @method('DELETE')
@@ -66,6 +66,18 @@
                             </svg>
                             Supprimer le film
                         </button>
+                    </form>
+
+
+                    <form action="{{ route('films.edit', $film->id) }}" method="GET"
+                        @csrf
+                        @method('EDIT')
+                    <a href="{{ route('films.edit', $film->id) }}" class="w-full bg-yellow-800 text-white font-semibold py-3 rounded-lg hover:bg-yellow-700 transition-colors flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+                        </svg>
+                        Modifier
+                    </a>
                     </form>
                 </div>
             </div>
@@ -97,12 +109,12 @@
                     <div class="text-gray-400 text-sm mb-1">Genre</div>
                     <div class="text-white font-semibold">{{ $film->genre }}</div>
                 </div>
-                
+
                 <div class="bg-gray-800 rounded-lg p-4">
                     <div class="text-gray-400 text-sm mb-1">Réalisateur</div>
                     <div class="text-white font-semibold">{{ $film->realisateur }}</div>
                 </div>
-                
+
                 <div class="bg-gray-800 rounded-lg p-4">
                     <div class="text-gray-400 text-sm mb-1">Sortie</div>
                     <div class="text-white font-semibold">{{ $film->date_sortie->format('d/m/Y') }}</div>
