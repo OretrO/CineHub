@@ -40,6 +40,40 @@
                     @enderror
                 </div>
 
+                <!-- Champ Réalisateur -->
+                <div class="mb-6">
+                    <label for="realisateur" class="block mb-2 text-sm font-medium text-gray-300">Réalisateur</label>
+                    <input
+                        type="text"
+                        id="realisateur"
+                        name="realisateur"
+                        value="{{ old('realisateur') }}"
+                        class="w-full bg-gray-800 text-gray-100 rounded-lg pl-4 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-pink-600 placeholder-gray-500 border border-gray-700 @error('realisateur') border-red-500 @enderror"
+                        placeholder="Nom du réalisateur"
+                        required
+                    >
+                    @error('realisateur')
+                    <p class="mt-2 text-sm text-red-500">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <!-- Champ Genre -->
+                <div class="mb-6">
+                    <label for="genre" class="block mb-2 text-sm font-medium text-gray-300">Genre</label>
+                    <input
+                        type="text"
+                        id="genre"
+                        name="genre"
+                        value="{{ old('genre') }}"
+                        class="w-full bg-gray-800 text-gray-100 rounded-lg pl-4 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-pink-600 placeholder-gray-500 border border-gray-700 @error('genre') border-red-500 @enderror"
+                        placeholder="Ex: Action, Comédie, Drame..."
+                        required
+                    >
+                    @error('genre')
+                    <p class="mt-2 text-sm text-red-500">{{ $message }}</p>
+                    @enderror
+                </div>
+
                 <!-- Champ Description -->
                 <div class="mb-6">
                     <label for="synopsis" class="block mb-2 text-sm font-medium text-gray-300">Description / Synopsis</label>
@@ -55,6 +89,7 @@
                     <p class="mt-2 text-sm text-red-500">{{ $message }}</p>
                     @enderror
                 </div>
+
                 <!-- Champ Durée -->
                 <div class="mb-6">
                     <label for="duree" class="block mb-2 text-sm font-medium text-gray-300">Durée (en minutes)</label>
@@ -71,6 +106,7 @@
                     <p class="mt-2 text-sm text-red-500">{{ $message }}</p>
                     @enderror
                 </div>
+
                 <!-- Champ Sortie -->
                 <div class="mb-6">
                     <label for="date_sortie" class="block mb-2 text-sm font-medium text-gray-300">Année de sortie</label>
