@@ -60,6 +60,7 @@ class AuthController extends Controller
         $user = User::create([
             'nom' => $validated['nom'],
             'prenom' => $validated['prenom'],
+            'name' => $validated['prenom'] . ' ' . $validated['nom'],
             'email' => $validated['email'],
             'password' => bcrypt($validated['password']),
         ]);

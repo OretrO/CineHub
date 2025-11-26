@@ -25,10 +25,10 @@
         <div class="group cursor-pointer">
             <div class="relative aspect-[2/3] rounded-lg overflow-hidden bg-gray-800 mb-3">
                 <!-- Image placeholder -->
-                <img src="{{ asset('images/placeholder-poster.svg') }}" 
-                     alt="Film {{ $i + 1 }}" 
+                <img src="{{ asset('images/placeholder-poster.svg') }}"
+                     alt="Film {{ $i + 1 }}"
                      class="absolute inset-0 w-full h-full object-cover">
-                
+
                 <!-- Rating Badge -->
                 <div class="absolute top-2 left-2 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded">
                     {{ rand(70, 99) }}%
@@ -54,15 +54,15 @@
     <div class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-6">
         <!-- Banner 1 -->
         <div class="relative h-64 rounded-xl overflow-hidden">
-            <img src="{{ asset('images/placeholder-banner.svg') }}" 
-                 alt="Featured Content" 
+            <img src="{{ asset('images/placeholder-banner.svg') }}"
+                 alt="Featured Content"
                  class="absolute inset-0 w-full h-full object-cover">
         </div>
 
         <!-- Banner 2 -->
         <div class="relative h-64 rounded-xl overflow-hidden">
-            <img src="{{ asset('images/placeholder-banner.svg') }}" 
-                 alt="Popular Series" 
+            <img src="{{ asset('images/placeholder-banner.svg') }}"
+                 alt="Popular Series"
                  class="absolute inset-0 w-full h-full object-cover">
         </div>
     </div>
@@ -74,10 +74,10 @@
             @for ($i = 0; $i < 6; $i++)
             <div class="group cursor-pointer">
                 <div class="relative aspect-[2/3] rounded-lg overflow-hidden bg-gray-800 mb-3">
-                    <img src="{{ asset('images/placeholder-poster.svg') }}" 
-                         alt="TV Show {{ $i + 1 }}" 
+                    <img src="{{ asset('images/placeholder-poster.svg') }}"
+                         alt="TV Show {{ $i + 1 }}"
                          class="absolute inset-0 w-full h-full object-cover">
-                    
+
                     <div class="absolute top-2 left-2 bg-blue-600 text-white text-xs font-bold px-2 py-1 rounded">
                         {{ rand(75, 95) }}%
                     </div>
