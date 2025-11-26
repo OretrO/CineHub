@@ -33,6 +33,7 @@ class UpdateFilmImagesSeeder extends Seeder
             'Joker' => 'joker.jpg',
             'La Haine' => 'la haine.jpg',
             'Oppenheimer' => 'oppenheimer.jpg',
+            'Matrix' => 'matrix.jpg',
         ];
 
         foreach ($filmImages as $titre => $image) {
