@@ -50,4 +50,12 @@ class Film extends Model
         'note' => 'nullable|numeric|between:0,5',
         'video' => 'nullable|string|max:255',
     ];
+
+    /**
+     * Get the film's comments.
+     */
+    public function commentaires()
+    {
+        return $this->hasMany(Commentaire::class);
+    }
 }

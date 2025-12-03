@@ -24,6 +24,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
     ];
 
     /**
@@ -58,6 +59,14 @@ class User extends Authenticatable
         // Pour l'instant, on retourne une collection vide car la table utilise session_id
         // Il faudrait ajouter un champ user_id à la table watchlists
         return $this->hasMany(Watchlist::class, 'user_id');
+    }
+
+    /**
+     * Get the user's comments.
+     */
+    public function commentaires()
+    {
+        return $this->hasMany(Commentaire::class);
     }
 
     public function sendPasswordResetNotification($token) {
