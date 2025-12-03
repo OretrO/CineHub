@@ -83,12 +83,32 @@
                         Regarder
                     </a>
 
-                    <button class="w-full bg-gray-800 text-white font-semibold py-3 rounded-lg hover:bg-gray-700 transition-colors flex items-center justify-center gap-2">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-                        </svg>
-                        Ma liste
-                    </button>
+                    @php
+                        $isInWatchlist = auth()->check() && \App\Models\Watchlist::where('film_id', $film->id)->where('user_id', auth()->id())->exists();
+                    @endphp
+
+                    @if($isInWatchlist)
+                        <form action="{{ route('watchlist.destroy', $film->id) }}" method="POST">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="w-full bg-pink-600 text-white font-semibold py-3 rounded-lg hover:bg-pink-700 transition-colors flex items-center justify-center gap-2">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+                                </svg>
+                                Dans ma liste
+                            </button>
+                        </form>
+                    @else
+                        <form action="{{ route('watchlist.store', $film->id) }}" method="POST">
+                            @csrf
+                            <button type="submit" class="w-full bg-gray-800 text-white font-semibold py-3 rounded-lg hover:bg-gray-700 transition-colors flex items-center justify-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                                </svg>
+                                Ajouter à ma liste
+                            </button>
+                        </form>
+                    @endif
 
                     <!-- Delete Button -->
                     <form action="{{ route('films.destroy', $film->id) }}" method="POST"
