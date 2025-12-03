@@ -16,7 +16,7 @@ Route::middleware('guest')->group(function () {
 
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middleware('auth');
 
-// Profil routes
+// Routes du profil utilisateur
 Route::middleware('auth')->group(function () {
     Route::get('/profil', [ProfilController::class, 'show'])->name('profil.show');
     Route::get('/profil/edit', [ProfilController::class, 'edit'])->name('profil.edit');
@@ -32,6 +32,9 @@ Route::get('/', [FilmController::class, 'index'])->name('home');
 Route::resource('films', FilmController::class)->only([
     'index', 'show', 'destroy', 'create', 'store', 'edit', 'update'
 ]);
+
+// Route du lecteur vidéo pour un film
+Route::get('/films/{film}/player', [FilmController::class, 'player'])->name('films.player');
 
 // Watchlist routes
 Route::get('/watchlist', [WatchlistController::class, 'index'])->name('watchlist.index');

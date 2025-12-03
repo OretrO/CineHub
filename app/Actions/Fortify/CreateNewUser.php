@@ -31,27 +31,25 @@ class CreateNewUser implements CreatesNewUsers
             ],
             'password' => $this->passwordRules(),
         ], [
+            // Messages d'erreur personnalisés
             'nom.required' => 'Le nom est requis.',
             'nom.string' => 'Le nom doit être une chaîne de caractères.',
-            'nom.max' => 'Le nom ne peut pas dépasser 255 caractères.',
+            'nom.max' => 'Le nom ne doit pas dépasser :max caractères.',
+
             'prenom.required' => 'Le prénom est requis.',
             'prenom.string' => 'Le prénom doit être une chaîne de caractères.',
-            'prenom.max' => 'Le prénom ne peut pas dépasser 255 caractères.',
-            'email.required' => "L'adresse email est requise.",
-            'email.email' => "L'adresse email doit être une adresse email valide.",
-            'email.unique' => "Cet email est déjà utilisé.",
-            'email.max' => "L'email ne peut pas dépasser 255 caractères.",
+            'prenom.max' => 'Le prénom ne doit pas dépasser :max caractères.',
+
+            'email.required' => "L'adresse e-mail est requise.",
+            'email.email' => "L'adresse e-mail doit être une adresse valide.",
+            'email.max' => "L'adresse e-mail ne doit pas dépasser :max caractères.",
+
             'password.required' => 'Le mot de passe est requis.',
-            'password.confirmed' => 'La confirmation du mot de passe ne correspond pas.',
         ])->validate();
 
-        // Concatène prénom et nom pour le champ name
-        $fullName = trim(($input['prenom'] ?? '') . ' ' . ($input['nom'] ?? ''));
-
         return User::create([
-            'nom' => $input['nom'],
-            'prenom' => $input['prenom'],
-            'name' => $fullName,
+            // Construire le nom complet à partir du prénom + nom
+            'name' => trim(($input['prenom'] ?? '') . ' ' . ($input['nom'] ?? '')),
             'email' => $input['email'],
             'password' => Hash::make($input['password']),
         ]);

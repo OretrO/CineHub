@@ -30,6 +30,12 @@ class ProfilController extends Controller
             'nom' => ['required', 'string', 'max:255'],
             'prenom' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', Rule::unique(\App\Models\User::class)->ignore($user->id)],
+        ], [
+            'nom.required' => 'Le nom est requis.',
+            'prenom.required' => 'Le prénom est requis.',
+            'email.required' => "L'adresse email est requise.",
+            'email.email' => "L'adresse email doit être valide.",
+            'email.unique' => 'Cet email est déjà utilisé.',
         ]);
 
         $user->nom = $data['nom'];
@@ -38,7 +44,7 @@ class ProfilController extends Controller
         $user->email = $data['email'];
         $user->save();
 
-        return redirect()->route('profil.show')->with('status', 'Profil mis à jour.');
+        return redirect()->route('profil.show')->with('status', 'Profil mis à jour avec succès.');
     }
 
     public function updatePassword(Request $request)
@@ -50,13 +56,16 @@ class ProfilController extends Controller
             'password' => ['required', 'confirmed', Password::min(8)],
         ],[
             'current_password.current_password' => 'Le mot de passe actuel est incorrect.',
+            'current_password.required' => 'Le mot de passe actuel est requis.',
+            'password.required' => 'Le nouveau mot de passe est requis.',
             'password.confirmed' => 'La confirmation du mot de passe ne correspond pas.',
+            'password.min' => 'Le mot de passe doit contenir au moins 8 caractères.',
         ]);
 
         $user->password = Hash::make($request->input('password'));
         $user->save();
 
-        return redirect()->route('profil.edit')->with('status', 'Mot de passe mis à jour.');
+        return redirect()->route('profil.edit')->with('status', 'Mot de passe mis à jour avec succès.');
     }
 
     public function destroy(Request $request)
@@ -65,12 +74,12 @@ class ProfilController extends Controller
 
         Auth::logout();
 
-        // delete the user
+        // Delete the user
         $user->delete();
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect('/')->with('status', 'Compte supprimé.');
+        return redirect('/')->with('status', 'Votre compte a été supprimé avec succès.');
     }
 }

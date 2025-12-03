@@ -81,32 +81,76 @@
                         <svg class="w-6 h-6 mr-2 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
                         </svg>
-                        Statistiques
+                        Mes Statistiques
                     </h2>
                     
                     <div class="grid grid-cols-2 gap-4">
-                        <div class="bg-gray-700/50 rounded-lg p-4 text-center">
-                            <div class="text-3xl font-bold text-pink-500 mb-1">{{ \App\Models\Watchlist::where('session_id', session()->getId())->count() }}</div>
-                            <div class="text-gray-400 text-sm">Films dans ma liste</div>
+                        @php
+                            $watchlistCount = $user->watchlists()->count();
+                            $totalFilms = \App\Models\Film::count();
+                            $memberDays = max(1, $user->created_at->diffInDays(now()));
+                        @endphp
+                        
+                        <div class="bg-gradient-to-br from-pink-500/20 to-pink-600/20 border border-pink-500/30 rounded-xl p-5 text-center transform hover:scale-105 transition-transform">
+                            <div class="text-4xl font-bold text-pink-400 mb-2">{{ $watchlistCount }}</div>
+                            <div class="text-gray-300 text-sm font-medium">Films en watchlist</div>
+                            @if($totalFilms > 0)
+                                <div class="mt-2 text-xs text-pink-300">{{ round(($watchlistCount / $totalFilms) * 100) }}% du catalogue</div>
+                            @endif
                         </div>
                         
-                        <div class="bg-gray-700/50 rounded-lg p-4 text-center">
-                            <div class="text-3xl font-bold text-purple-500 mb-1">0</div>
-                            <div class="text-gray-400 text-sm">Films vus</div>
+                        <div class="bg-gradient-to-br from-purple-500/20 to-purple-600/20 border border-purple-500/30 rounded-xl p-5 text-center transform hover:scale-105 transition-transform">
+                            <div class="text-4xl font-bold text-purple-400 mb-2">{{ $totalFilms }}</div>
+                            <div class="text-gray-300 text-sm font-medium">Films disponibles</div>
+                            <div class="mt-2 text-xs text-purple-300">Dans le catalogue</div>
                         </div>
                         
-                        <div class="bg-gray-700/50 rounded-lg p-4 text-center">
-                            <div class="text-3xl font-bold text-blue-500 mb-1">0</div>
-                            <div class="text-gray-400 text-sm">Avis donnés</div>
+                        <div class="bg-gradient-to-br from-blue-500/20 to-blue-600/20 border border-blue-500/30 rounded-xl p-5 text-center transform hover:scale-105 transition-transform">
+                            @php
+                                $memberDaysFormatted = number_format($memberDays, 1, ',', ' ');
+                            @endphp
+                            <div class="text-4xl font-bold text-blue-400 mb-2">{{ $memberDaysFormatted }}</div>
+                            <div class="text-gray-300 text-sm font-medium">Jours d'activité</div>
+                            <div class="mt-2 text-xs text-blue-300">Depuis {{ $user->created_at->locale('fr')->diffForHumans() }}</div>
                         </div>
                         
-                        <div class="bg-gray-700/50 rounded-lg p-4 text-center">
-                            <div class="text-3xl font-bold text-green-500 mb-1">{{ number_format($user->created_at->diffInHours(now()), 0, ',', ' ') }}h</div>
-                            <div class="text-gray-400 text-sm">Heures d'activité</div>
+                        <div class="bg-gradient-to-br from-green-500/20 to-green-600/20 border border-green-500/30 rounded-xl p-5 text-center transform hover:scale-105 transition-transform">
+                            @php
+                                $avgPerDay = $memberDays > 0 ? number_format($watchlistCount / $memberDays, 1, ',', ' ') : 0;
+                            @endphp
+                            <div class="text-4xl font-bold text-green-400 mb-2">{{ $avgPerDay }}</div>
+                            <div class="text-gray-300 text-sm font-medium">Films/jour</div>
+                            <div class="mt-2 text-xs text-green-300">Moyenne d'ajout</div>
                         </div>
                     </div>
                 </div>
             </div>
+
+            <!-- Favorite Genres Section -->
+            @if($watchlistCount > 0)
+                <div class="bg-gray-800 rounded-xl border border-gray-700 p-6 mt-6">
+                    <h2 class="text-xl font-semibold text-white mb-4 flex items-center">
+                        <svg class="w-6 h-6 mr-2 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+                        </svg>
+                        Genres préférés
+                    </h2>
+                    
+                    @php
+                        $genres = $user->watchlists()->with('film')->get()->pluck('film.genre')->filter()->countBy();
+                        $topGenres = $genres->sortDesc()->take(5);
+                    @endphp
+                    
+                    <div class="flex flex-wrap gap-3">
+                        @foreach($topGenres as $genre => $count)
+                            <div class="bg-gradient-to-r from-pink-500/20 to-purple-500/20 border border-pink-500/30 rounded-full px-6 py-3 flex items-center gap-3">
+                                <span class="text-white font-semibold">{{ $genre }}</span>
+                                <span class="bg-pink-500/30 text-pink-200 text-sm font-bold px-3 py-1 rounded-full">{{ $count }}</span>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
 
             <!-- Actions Card -->
             <div class="bg-gray-800 rounded-xl border border-gray-700 p-6 mt-6">

@@ -10,9 +10,9 @@ class WatchlistController extends Controller
 {
     public function index(Request $request)
     {
-        $sessionId = $request->session()->getId();
+        $userId = auth()->id();
         
-        $watchlistItems = Watchlist::where('session_id', $sessionId)
+        $watchlistItems = Watchlist::where('user_id', $userId)
             ->with('film')
             ->latest()
             ->get();
@@ -24,10 +24,14 @@ class WatchlistController extends Controller
 
     public function store(Request $request, $filmId)
     {
-        $sessionId = $request->session()->getId();
+        $userId = auth()->id();
+        
+        if (!$userId) {
+            return redirect()->route('login')->with('error', 'Vous devez être connecté pour ajouter un film à votre liste.');
+        }
         
         $exists = Watchlist::where('film_id', $filmId)
-            ->where('session_id', $sessionId)
+            ->where('user_id', $userId)
             ->exists();
         
         if ($exists) {
@@ -36,7 +40,8 @@ class WatchlistController extends Controller
         
         Watchlist::create([
             'film_id' => $filmId,
-            'session_id' => $sessionId,
+            'user_id' => $userId,
+            'session_id' => $request->session()->getId(),
         ]);
         
         return redirect()->back()->with('success', 'Film ajouté à votre liste !');
@@ -44,10 +49,10 @@ class WatchlistController extends Controller
 
     public function destroy(Request $request, $filmId)
     {
-        $sessionId = $request->session()->getId();
+        $userId = auth()->id();
         
         Watchlist::where('film_id', $filmId)
-            ->where('session_id', $sessionId)
+            ->where('user_id', $userId)
             ->delete();
         
         return redirect()->back()->with('success', 'Film retiré de votre liste.');
