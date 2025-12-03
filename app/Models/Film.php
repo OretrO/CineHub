@@ -23,6 +23,7 @@ class Film extends Model
         'duree',
         'note',
         'image',
+        'video',
     ];
 
     /**
@@ -47,5 +48,6 @@ class Film extends Model
         'synopsis' => 'nullable|string',
         'duree' => 'required|integer|min:1',
         'note' => 'nullable|numeric|between:0,5',
+        'video' => 'nullable|string|max:255',
     ];
 }

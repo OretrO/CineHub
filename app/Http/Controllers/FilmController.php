@@ -152,4 +152,38 @@ class FilmController extends Controller
             ->route('films.show', $film->id)
             ->with('success', 'Film modifié avec succès.');
     }
+
+    // --------------------------
+    //        LECTEUR VIDEO
+    // --------------------------
+    public function player(Request $request, $id)
+    {
+        $film = Film::findOrFail($id);
+
+        // Vérifier si le film est dans la watchlist
+        $sessionId = $request->session()->getId();
+        $isInWatchlist = Watchlist::where('film_id', $id)
+            ->where('session_id', $sessionId)
+            ->exists();
+
+        // Résoudre l'URL de la vidéo en cherchant dans plusieurs dossiers publics
+        $videoUrl = null;
+        if (!empty($film->video)) {
+            $candidates = ['videos', 'video', 'assets/videos'];
+            foreach ($candidates as $dir) {
+                $path = public_path($dir . DIRECTORY_SEPARATOR . $film->video);
+                if (file_exists($path)) {
+                    $videoUrl = asset($dir . '/' . $film->video);
+                    break;
+                }
+            }
+
+            // Si le fichier n'existe pas physiquement, on tente quand même l'URL dans 'videos'
+            if (!$videoUrl) {
+                $videoUrl = asset('videos/' . $film->video);
+            }
+        }
+
+        return view('films.player', compact('film', 'isInWatchlist', 'videoUrl'));
+    }
 }

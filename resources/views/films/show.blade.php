@@ -76,19 +76,39 @@
 
                 <!-- Action Buttons -->
                 <div class="mt-6 space-y-3">
-                    <a href="https://sharecloudy.com/iframe/3cSEEHEDxr" class="w-full bg-gradient-to-r from-pink-600 to-red-600 text-white font-semibold py-3 rounded-lg hover:from-pink-700 hover:to-red-700 transition-all duration-300 flex items-center justify-center gap-2">
+                    <a href="{{ route('films.player', $film->id) }}" class="w-full bg-gradient-to-r from-pink-600 to-red-600 text-white font-semibold py-3 rounded-lg hover:from-pink-700 hover:to-red-700 transition-all duration-300 flex items-center justify-center gap-2">
                         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                             <path d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"/>
                         </svg>
                         Regarder
                     </a>
 
-                    <button class="w-full bg-gray-800 text-white font-semibold py-3 rounded-lg hover:bg-gray-700 transition-colors flex items-center justify-center gap-2">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-                        </svg>
-                        Ma liste
-                    </button>
+                    @php
+                        $isInWatchlist = auth()->check() && \App\Models\Watchlist::where('film_id', $film->id)->where('user_id', auth()->id())->exists();
+                    @endphp
+
+                    @if($isInWatchlist)
+                        <form action="{{ route('watchlist.destroy', $film->id) }}" method="POST">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="w-full bg-pink-600 text-white font-semibold py-3 rounded-lg hover:bg-pink-700 transition-colors flex items-center justify-center gap-2">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+                                </svg>
+                                Dans ma liste
+                            </button>
+                        </form>
+                    @else
+                        <form action="{{ route('watchlist.store', $film->id) }}" method="POST">
+                            @csrf
+                            <button type="submit" class="w-full bg-gray-800 text-white font-semibold py-3 rounded-lg hover:bg-gray-700 transition-colors flex items-center justify-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                                </svg>
+                                Ajouter à ma liste
+                            </button>
+                        </form>
+                    @endif
 
                     <!-- Delete Button -->
                     <form action="{{ route('films.destroy', $film->id) }}" method="POST"
@@ -103,17 +123,12 @@
                         </button>
                     </form>
 
-
-                    <form action="{{ route('films.edit', $film->id) }}" method="GET"
-                        @csrf
-                        @method('EDIT')
                     <a href="{{ route('films.edit', $film->id) }}" class="w-full bg-yellow-800 text-white font-semibold py-3 rounded-lg hover:bg-yellow-700 transition-colors flex items-center justify-center gap-2">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
                         </svg>
                         Modifier
                     </a>
-                    </form>
                 </div>
             </div>
         </div>

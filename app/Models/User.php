@@ -3,6 +3,7 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Notifications\CustomResetPasswordNotification;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -18,6 +19,8 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected $fillable = [
+        'nom',
+        'prenom',
         'name',
         'email',
         'password',
@@ -45,4 +48,20 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    /**
+     * Get the user's watchlist items.
+     * Note: Currently uses session_id instead of user_id
+     */
+    public function watchlists()
+    {
+        // Pour l'instant, on retourne une collection vide car la table utilise session_id
+        // Il faudrait ajouter un champ user_id à la table watchlists
+        return $this->hasMany(Watchlist::class, 'user_id');
+    }
+
+    public function sendPasswordResetNotification($token) {
+        $this->notify(new CustomResetPasswordNotification($token));
+    }
+
 }
