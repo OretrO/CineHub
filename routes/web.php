@@ -3,7 +3,6 @@
 use App\Http\Controllers\FilmController;
 use App\Http\Controllers\WatchlistController;
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\ProfilController;
 use Illuminate\Support\Facades\Route;
 
 // Routes d'authentification
@@ -16,13 +15,12 @@ Route::middleware('guest')->group(function () {
 
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middleware('auth');
 
-// Profil routes
+// Routes du profil utilisateur
 Route::middleware('auth')->group(function () {
-    Route::get('/profil', [ProfilController::class, 'show'])->name('profil.show');
-    Route::get('/profil/edit', [ProfilController::class, 'edit'])->name('profil.edit');
-    Route::put('/profil', [ProfilController::class, 'update'])->name('profil.update');
-    Route::put('/profil/password', [ProfilController::class, 'updatePassword'])->name('profil.updatePassword');
-    Route::delete('/profil', [ProfilController::class, 'destroy'])->name('profil.destroy');
+    Route::get('/profil', [AuthController::class, 'showProfile'])->name('profil.show');
+    Route::put('/profil', [AuthController::class, 'updateProfile'])->name('profil.update');
+    Route::put('/profil/password', [AuthController::class, 'updatePassword'])->name('profil.password');
+    Route::delete('/profil', [AuthController::class, 'deleteAccount'])->name('profil.delete');
 });
 
 // Page principale : liste des films
@@ -32,6 +30,9 @@ Route::get('/', [FilmController::class, 'index'])->name('home');
 Route::resource('films', FilmController::class)->only([
     'index', 'show', 'destroy', 'create', 'store', 'edit', 'update'
 ]);
+
+// Route du lecteur vidéo pour un film
+Route::get('/films/{film}/player', [FilmController::class, 'player'])->name('films.player');
 
 // Watchlist routes
 Route::get('/watchlist', [WatchlistController::class, 'index'])->name('watchlist.index');
