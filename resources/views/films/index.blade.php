@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 
-@section('title', 'Movies - CineHub')
+@section('title', 'Films - CinéFlix')
 
 @section('page-title', 'All Movies')
 

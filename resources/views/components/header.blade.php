@@ -2,7 +2,7 @@
     <div class="flex items-center justify-between">
         <!-- Page Title -->
         <div class="flex-1">
-            <h2 class="text-2xl font-bold text-white">@yield('page-title', 'CinéHub')</h2>
+            <h2 class="text-2xl font-bold text-white">@yield('page-title', 'CinéFlix')</h2>
         </div>
 
         <!-- Right Side Icons -->
@@ -21,7 +21,9 @@
                 </svg>
                 </button>
 
-                <a href="{{ route('profil.show') }}" class="w-8 h-8 bg-gradient-to-br from-pink-500 to-purple-600 rounded-full cursor-pointer hover:opacity-80 transition-opacity block"></a>
+                <a href="{{ route('profil.show') }}" class="w-10 h-10 bg-gradient-to-br from-pink-500 to-purple-600 rounded-full cursor-pointer hover:opacity-80 transition-opacity flex items-center justify-center text-white font-bold text-sm">
+                    {{ strtoupper(substr(auth()->user()->prenom ?? 'U', 0, 1) . substr(auth()->user()->nom ?? 'U', 0, 1)) }}
+                </a>
 
                 <!-- Bouton déconnexion -->
                 <form method="POST" action="{{ route('logout') }}" class="inline">

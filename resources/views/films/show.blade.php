@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $film->titre . ' - CineHub')
+@section('title', $film->titre . ' - CinéFlix')
 
 @section('page-title', $film->titre)
 
