@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Modifier un film - CineHub')
+@section('title', 'Modifier un film - CinéFlix')
 
 @section('content')
     <div class="px-8 py-6 max-w-3xl mx-auto">

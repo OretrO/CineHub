@@ -5,12 +5,10 @@
         <div class="w-full max-w-md">
             <!-- Logo/Title Section -->
             <div class="text-center mb-8">
-                <div class="inline-block p-3 bg-gradient-to-br from-pink-500 to-purple-600 rounded-2xl mb-4">
-                    <svg class="w-12 h-12 text-white" fill="currentColor" viewBox="0 0 20 20">
-                        <path d="M2 6a2 2 0 012-2h6a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 00.553.894l2 1A1 1 0 0018 13V7a1 1 0 00-1.447-.894l-2 1z"/>
-                    </svg>
+                <div class="inline-block mb-4">
+                    <img src="{{ asset('images/icon/Icon.png') }}" alt="CinéFlix" class="w-20 h-20 rounded-2xl mx-auto">
                 </div>
-                <h2 class="text-3xl font-bold text-white mb-2">Bienvenue sur CinéHub</h2>
+                <h2 class="text-3xl font-bold text-white mb-2">Bienvenue sur CinéFlix</h2>
                 <p class="text-gray-400">Connectez-vous pour continuer</p>
             </div>
 
@@ -65,7 +63,7 @@
 
                     <div class="flex items-center justify-between">
                         <div class="flex items-center">
-                            <input type="checkbox" name="remember" id="remember" 
+                            <input type="checkbox" name="remember" id="remember"
                                    class="h-4 w-4 text-pink-600 focus:ring-pink-500 border-gray-600 rounded bg-gray-700"
                                    {{ old('remember') ? 'checked' : '' }}>
                             <label for="remember" class="ml-2 block text-sm text-gray-300">
@@ -80,7 +78,7 @@
                         @endif
                     </div>
 
-                    <button type="submit" 
+                    <button type="submit"
                             class="w-full bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-700 hover:to-purple-700 text-white font-semibold py-3 px-4 rounded-lg transition duration-200 transform hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-pink-500 focus:ring-offset-2 focus:ring-offset-gray-800">
                         Se connecter
                     </button>

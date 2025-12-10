@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Ma Watch List - CineHub')
+@section('title', 'Ma Watch List - CinéFlix')
 
 @section('page-title', 'Ma Watch List')
 
@@ -51,12 +51,12 @@
             @foreach ($films as $film)
                 <div class="relative group">
                     <x-film-card :film="$film" />
-                    
+
                     <!-- Remove Button -->
                     <form action="{{ route('watchlist.destroy', $film->id) }}" method="POST" class="absolute top-2 right-2 z-20">
                         @csrf
                         @method('DELETE')
-                        <button type="submit" 
+                        <button type="submit"
                                 class="bg-red-600 hover:bg-red-700 text-white p-2 rounded-full shadow-lg transition-all duration-200 opacity-0 group-hover:opacity-100"
                                 onclick="return confirm('Retirer ce film de votre liste ?')">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -77,7 +77,7 @@
             </div>
             <h3 class="text-2xl font-bold text-white mb-3">Votre liste est vide</h3>
             <p class="text-gray-400 mb-8">Commencez à ajouter des films à votre liste pour les regarder plus tard !</p>
-            <a href="{{ route('films.index') }}" 
+            <a href="{{ route('films.index') }}"
                class="inline-flex items-center gap-2 bg-gradient-to-r from-pink-600 to-red-600 text-white px-8 py-3 rounded-lg hover:from-pink-700 hover:to-red-700 transition-all duration-300 font-semibold">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"/>
