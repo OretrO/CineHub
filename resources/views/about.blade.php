@@ -1,12 +1,12 @@
 @extends('layouts.app')
 
-@section('title', 'About - CineHub')
+@section('title', 'À propos - CinéFlix')
 
 @section('content')
 <div class="px-8 py-6">
     <!-- Page Header -->
     <div class="mb-8">
-        <h1 class="text-3xl font-bold text-white mb-4">À propos de CinéHub</h1>
+        <h1 class="text-3xl font-bold text-white mb-4">À propos de CinéFlix</h1>
         <p class="text-gray-400 text-lg">Votre passion pour le cinéma, notre mission</p>
     </div>
 
@@ -17,14 +17,14 @@
             <div class="bg-gray-800 rounded-xl p-8">
                 <h2 class="text-2xl font-bold text-white mb-4">Notre histoire</h2>
                 <p class="text-gray-300 leading-relaxed mb-4">
-                    CinéHub est né de la passion de quelques cinéphiles qui rêvaient de créer une plateforme
+                    CinéFlix est né de la passion de quelques cinéphiles qui rêvaient de créer une plateforme
                     centralisant toutes les informations sur le monde du cinéma. Lancé en 2024, notre projet
                     vise à rassembler les amateurs de films autour d'une communauté dynamique et bienveillante.
                 </p>
                 <p class="text-gray-300 leading-relaxed">
                     Nous croyons que le cinéma est plus qu'un simple divertissement : c'est un art, une fenêtre
                     sur différentes cultures, une source d'inspiration et un moyen de connexion entre les personnes.
-                    CinéHub a été conçu pour célébrer cette richesse et la partager avec le plus grand nombre.
+                    CinéFlix a été conçu pour célébrer cette richesse et la partager avec le plus grand nombre.
                 </p>
             </div>
 
@@ -33,7 +33,7 @@
                 <p class="text-gray-300 leading-relaxed mb-6">
                     Notre mission est de rendre la découverte cinématographique accessible, enrichissante et
                     agréable pour tous. Que vous soyez un cinéphile averti ou un spectateur occasionnel,
-                    CinéHub vous accompagne dans votre exploration du 7ème art.
+                    CinéFlix vous accompagne dans votre exploration du 7ème art.
                 </p>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -82,7 +82,7 @@
             <div class="bg-gray-800 rounded-xl p-8">
                 <h2 class="text-2xl font-bold text-white mb-4">Notre équipe</h2>
                 <p class="text-gray-300 leading-relaxed mb-4">
-                    CinéHub est développé par une équipe passionnée de développeurs, de designers et de
+                    CinéFlix est développé par une équipe passionnée de développeurs, de designers et de
                     cinéphiles dévoués. Nous travaillons constamment pour améliorer la plateforme, ajouter
                     de nouvelles fonctionnalités et enrichir votre expérience.
                 </p>
@@ -119,7 +119,7 @@
 
     <!-- Featured Banner -->
     <div class="bg-gradient-to-r from-pink-900 to-purple-900 rounded-xl p-12 text-center">
-        <h2 class="text-3xl font-bold text-white mb-4">Rejoignez la communauté CinéHub</h2>
+        <h2 class="text-3xl font-bold text-white mb-4">Rejoignez la communauté CinéFlix</h2>
         <p class="text-gray-200 mb-6 max-w-2xl mx-auto">
             Découvrez des milliers de films, partagez vos avis et connectez-vous avec d'autres passionnés de cinéma
         </p>

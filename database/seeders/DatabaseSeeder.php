@@ -15,6 +15,8 @@ class DatabaseSeeder extends Seeder
         $this->call([
             FilmSeeder::class,
             UpdateFilmImagesSeeder::class,
+            UserSeeder::class,
+            CommentaireSeeder::class,
         ]);
     }
 }

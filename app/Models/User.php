@@ -60,6 +60,14 @@ class User extends Authenticatable
         return $this->hasMany(Watchlist::class, 'user_id');
     }
 
+    /**
+     * Get the user's comments.
+     */
+    public function commentaires()
+    {
+        return $this->hasMany(Commentaire::class);
+    }
+
     public function sendPasswordResetNotification($token) {
         $this->notify(new CustomResetPasswordNotification($token));
     }

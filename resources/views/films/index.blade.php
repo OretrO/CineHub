@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 
-@section('title', 'Movies - CineHub')
+@section('title', 'Films - CinéFlix')
 
 @section('page-title', 'All Movies')
 
@@ -29,13 +29,15 @@
         <div class="mb-8 flex flex-col md:flex-row justify-between items-center gap-4">
             <h1 class="text-3xl font-bold text-white mb-4 md:mb-0">All Movies</h1>
 
-            <!-- === BOUTON AJOUTÉ === -->
-            <a
-                href="{{ route('films.create') }}"
-                class="px-6 py-3 bg-pink-600 text-white rounded-lg hover:bg-pink-700 transition-colors font-medium shadow-md w-full md:w-auto text-center"
-            >
-                + Ajouter un film
-            </a>
+            <!-- Bouton Ajouter - Visible uniquement pour gestionnaires et admins -->
+            @if(auth()->check() && in_array(auth()->user()->role, ['gestionnaire', 'admin']))
+                <a
+                    href="{{ route('films.create') }}"
+                    class="px-6 py-3 bg-pink-600 text-white rounded-lg hover:bg-pink-700 transition-colors font-medium shadow-md w-full md:w-auto text-center"
+                >
+                    + Ajouter un film
+                </a>
+            @endif
         </div>
 
         <!-- Search Form -->

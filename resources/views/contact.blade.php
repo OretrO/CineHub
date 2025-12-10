@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Contact - CineHub')
+@section('title', 'Contact - CinéFlix')
 
 @section('content')
 <div class="px-8 py-6">
@@ -19,28 +19,28 @@
                     @csrf
                     <div>
                         <label for="name" class="block text-gray-300 font-medium mb-2">Nom complet *</label>
-                        <input type="text" 
-                               id="name" 
-                               name="name" 
-                               required 
+                        <input type="text"
+                               id="name"
+                               name="name"
+                               required
                                placeholder="Votre nom"
                                class="w-full bg-gray-900 text-gray-100 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-pink-600 border border-gray-700">
                     </div>
 
                     <div>
                         <label for="email" class="block text-gray-300 font-medium mb-2">Email *</label>
-                        <input type="email" 
-                               id="email" 
-                               name="email" 
-                               required 
+                        <input type="email"
+                               id="email"
+                               name="email"
+                               required
                                placeholder="votre.email@exemple.com"
                                class="w-full bg-gray-900 text-gray-100 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-pink-600 border border-gray-700">
                     </div>
 
                     <div>
                         <label for="subject" class="block text-gray-300 font-medium mb-2">Sujet *</label>
-                        <select id="subject" 
-                                name="subject" 
+                        <select id="subject"
+                                name="subject"
                                 required
                                 class="w-full bg-gray-900 text-gray-100 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-pink-600 border border-gray-700">
                             <option value="">Choisissez un sujet</option>
@@ -54,15 +54,15 @@
 
                     <div>
                         <label for="message" class="block text-gray-300 font-medium mb-2">Message *</label>
-                        <textarea id="message" 
-                                  name="message" 
-                                  required 
+                        <textarea id="message"
+                                  name="message"
+                                  required
                                   rows="6"
                                   placeholder="Votre message..."
                                   class="w-full bg-gray-900 text-gray-100 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-pink-600 border border-gray-700 resize-vertical"></textarea>
                     </div>
 
-                    <button type="submit" 
+                    <button type="submit"
                             class="w-full bg-gradient-to-r from-pink-600 to-purple-600 text-white font-semibold py-3 rounded-lg hover:from-pink-700 hover:to-purple-700 transition-all duration-300 transform hover:-translate-y-0.5">
                         Envoyer le message
                     </button>
@@ -72,16 +72,16 @@
             <!-- FAQ Section -->
             <div class="bg-gray-800 rounded-xl p-8 mt-8">
                 <h2 class="text-2xl font-bold text-white mb-6">Questions fréquentes</h2>
-                
+
                 <div class="space-y-6">
                     <div class="border-l-4 border-pink-600 pl-4">
-                        <h3 class="text-white font-semibold mb-2">❓ Comment créer un compte sur CinéHub ?</h3>
+                        <h3 class="text-white font-semibold mb-2">❓ Comment créer un compte sur CinéFlix ?</h3>
                         <p class="text-gray-400">L'inscription est simple et rapide. Cliquez sur le bouton "S'inscrire" en haut de la page et suivez les instructions.</p>
                     </div>
 
                     <div class="border-l-4 border-blue-600 pl-4">
-                        <h3 class="text-white font-semibold mb-2">❓ CinéHub est-il gratuit ?</h3>
-                        <p class="text-gray-400">Oui, l'accès à CinéHub est entièrement gratuit. Vous pouvez consulter les films, lire les critiques et participer à la communauté sans frais.</p>
+                        <h3 class="text-white font-semibold mb-2">❓ CinéFlix est-il gratuit ?</h3>
+                        <p class="text-gray-400">Oui, l'accès à CinéFlix est entièrement gratuit. Vous pouvez consulter les films, lire les critiques et participer à la communauté sans frais.</p>
                     </div>
 
                     <div class="border-l-4 border-purple-600 pl-4">
@@ -108,7 +108,7 @@
                     </div>
                     <div>
                         <h3 class="text-white font-semibold mb-1">Email</h3>
-                        <p class="text-gray-400 text-sm">contact@cinehub.fr</p>
+                        <p class="text-gray-400 text-sm">contact@cineflix.fr</p>
                         <p class="text-gray-500 text-xs mt-1">Réponse sous 24-48h</p>
                     </div>
                 </div>
